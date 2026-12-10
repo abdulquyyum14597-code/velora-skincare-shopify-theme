@@ -6,9 +6,9 @@ A hand-written Shopify Online Store 2.0 theme and storefront for a fragrance-fre
 
 **Case study (75 s)** · click the frame to play
 
-[![Dew Theory case study video, 75 seconds](docs/case-study-poster.jpg)](https://abdulquyyum14597-code.github.io/velora-skincare-shopify-theme/case-study.mp4)
+[![Dew Theory case study video, 75 seconds](docs/case-study-poster.jpg)](https://abdulquyyum14597-code.github.io/dew-theory/case-study.mp4)
 
-**Live site:** https://abdulquyyum14597-code.github.io/velora-skincare-shopify-theme/
+**Live site:** https://abdulquyyum14597-code.github.io/dew-theory/
 
 **Live Shopify store:** https://dew-theory-demo.myshopify.com (password: raycke) · test payments: card number 1, any future expiry, any CVC
 
@@ -93,4 +93,3 @@ On a store: `shopify theme dev --path theme --store <store>`. `tools/shopify_set
 
 All 26 photos, and the hero clip, were generated in Google Flow from one shared style prompt. General Sans and Erode are from Fontshare (ITF Free Font License). See [CREDITS.md](CREDITS.md).
 
-Designed and built by Abdul Qayyum.
