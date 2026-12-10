@@ -1,0 +1,87 @@
+{
+  "alt": {
+    "pack-oat-milk-cleanser": "Oat Milk Cleanser, a matte sage squeeze tube, standing on pale sage paper in morning light",
+    "pack-ceramide-serum": "Ceramide Serum, a frosted pale-blue glass dropper bottle, with its pipette resting beside it",
+    "pack-barrier-cream": "Barrier Cream, a squat frosted sand-coloured jar with its white lid leaning against it",
+    "pack-spf-40-fluid": "SPF 40 Fluid, a slim frosted apricot bottle with a white cap, on apricot paper",
+    "pack-overnight-mask": "Overnight Mask, a frosted lilac glass jar with a white lid, on lilac paper",
+    "pack-overnight-mask-mini": "Overnight Mask Mini, a 15 ml lilac jar, on lilac paper",
+    "pack-ceramide-serum-travel": "Ceramide Serum in 30 ml and the 10 ml travel size, side by side",
+    "pack-the-routine": "The Routine: cleanser, serum, barrier cream and SPF 40 standing in front of their ivory box",
+    "pack-repair-duo": "The Repair Duo: the serum leaning on the barrier cream jar",
+    "pack-seven-day-kit": "The 7-Day Trial Kit: an open ivory box holding five minis",
+    "tex-oat-milk-cleanser": "The cleanser’s texture: an ivory gel-cream swirl with tiny bubbles",
+    "tex-ceramide-serum": "The serum’s texture: clear drops falling from a glass pipette onto blue glass",
+    "tex-barrier-cream": "The cream’s texture: a thick white swirl spread with a spatula",
+    "tex-spf-40-fluid": "The SPF’s texture: one sheer swipe of fluid on apricot paper",
+    "tex-overnight-mask": "The mask’s texture: whipped lilac balm on a white spatula over the open jar",
+    "hand-cleanser": "A ribbon of cleanser squeezed into wet hands over a white basin",
+    "hand-serum": "A clear drop of serum falling from the dropper onto fingertips",
+    "hand-cream": "Two fingers scooping thick cream from the open jar",
+    "apply-spf": "A woman in her forties smoothing a dot of SPF onto her cheekbone",
+    "ugc-man-cream": "A man in his bathroom holding the open Barrier Cream jar",
+    "ugc-towel": "A woman with her hair in a towel pressing serum into her cheeks",
+    "skin-macro": "Close-up of a cheek with dewy skin and one bead of serum",
+    "hero-tall": "A woman with freckles and bare, dewy skin holding the Ceramide Serum to her cheek, eyes closed",
+    "shelf": "Cleanser, serum and barrier cream on a stone bathroom ledge by a window",
+    "lineup": "The five Dew Theory formulas in a row on off-white paper",
+    "chemist": "Mira, the formulation chemist, at a lab bench looking at a beaker of milky serum"
+  },
+  "gallery": {
+    "oat-milk-cleanser": [
+      "pack-oat-milk-cleanser",
+      "tex-oat-milk-cleanser",
+      "hand-cleanser",
+      "shelf"
+    ],
+    "ceramide-serum": [
+      "pack-ceramide-serum",
+      "tex-ceramide-serum",
+      "hand-serum",
+      "hero-tall",
+      "skin-macro"
+    ],
+    "barrier-cream": [
+      "pack-barrier-cream",
+      "tex-barrier-cream",
+      "hand-cream",
+      "ugc-man-cream"
+    ],
+    "spf-40-fluid": [
+      "pack-spf-40-fluid",
+      "tex-spf-40-fluid",
+      "apply-spf"
+    ],
+    "overnight-mask": [
+      "pack-overnight-mask",
+      "tex-overnight-mask",
+      "ugc-towel"
+    ],
+    "the-routine": [
+      "pack-the-routine",
+      "shelf",
+      "tex-ceramide-serum",
+      "hand-cleanser"
+    ],
+    "ceramide-serum-travel": [
+      "pack-ceramide-serum-travel",
+      "tex-ceramide-serum",
+      "hand-serum"
+    ],
+    "seven-day-kit": [
+      "pack-seven-day-kit",
+      "lineup",
+      "tex-barrier-cream"
+    ],
+    "repair-duo": [
+      "pack-repair-duo",
+      "tex-ceramide-serum",
+      "tex-barrier-cream",
+      "hand-cream"
+    ],
+    "overnight-mask-mini": [
+      "pack-overnight-mask-mini",
+      "tex-overnight-mask"
+    ]
+  }
+}

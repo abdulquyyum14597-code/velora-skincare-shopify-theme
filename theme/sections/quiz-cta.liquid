@@ -1,0 +1,28 @@
+{%- comment -%} Quiz call-to-action on sage, with the five formulas in one photo. {%- endcomment -%}
+<section id="guarantee" class="quiz-band band band--sage" aria-labelledby="qb-{{ section.id }}">
+  <div class="container quiz-band__grid">
+    <figure class="quiz-band__media">{% render 'photo', image: section.settings.image, fallback: 'lineup', sizes: '(min-width: 900px) 42vw, 100vw', alt: section.settings.image_alt %}</figure>
+    <div class="quiz-band__copy">
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 id="qb-{{ section.id }}" class="h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<p class="muted">{{ section.settings.text | escape }}</p>{%- endif -%}
+      <a class="btn btn--primary btn--lg" href="{{ section.settings.button_link | default: '/pages/skin-quiz' }}">{{ section.settings.button_label | escape }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Quiz call to action",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_alt", "label": "Image description", "default": "The five Dew Theory formulas in a row on off-white paper" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Not sure where to start?" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Six questions. Two minutes. One routine that fits." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Take the skin quiz" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Quiz call to action" }]
+}
+{% endschema %}

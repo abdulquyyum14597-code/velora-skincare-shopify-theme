@@ -1,0 +1,39 @@
+{%- comment -%}
+  Cart drawer. Rendered empty; dew-theme.js fills it from /cart.js and keeps it in sync.
+  Tiered rewards bar (free shipping → gift → % off), +/- steppers, gift with purchase,
+  removal downsell, gap-filling add-ons, the first-order code hold, gift message (cart
+  attribute + note), delivery date, express checkout and accepted payment icons.
+{%- endcomment -%}
+<dialog id="cart-drawer" class="drawer" aria-labelledby="drawer-title" data-lenis-prevent>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <h2 id="drawer-title" class="h4">{{ 'cart.title' | t }}</h2>
+      <button class="icon-btn" type="button" data-close-cart aria-label="{{ 'cart.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+    </div>
+    <div class="tiers"></div>
+    <div class="drawer__body"></div>
+    <div class="drawer__foot" hidden>
+      <div class="gift">
+        <input type="checkbox" id="gift">
+        <label for="gift">{{ 'cart.gift' | t }}</label>
+        <div class="gift__note" hidden>
+          <label for="gift-note">{{ 'cart.gift_note' | t }} <span class="opt">({{ 'general.optional' | t }})</span></label>
+          <textarea id="gift-note" rows="2" maxlength="200"></textarea>
+        </div>
+      </div>
+      <div class="drawer__totals"></div>
+      <p class="drawer__eta"></p>
+      <button class="btn btn--primary btn--block" type="button" data-checkout>{{ 'cart.checkout' | t }}</button>
+      {%- if settings.show_express_checkout and additional_checkout_buttons -%}
+        <div class="express-native express--drawer" aria-label="{{ 'cart.express' | t }}">{{ content_for_additional_checkout_buttons }}</div>
+      {%- endif -%}
+      {%- if settings.show_payment_icons -%}
+        <ul class="pay" role="list" aria-label="{{ 'cart.payment_icons' | t }}">
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <p class="drawer__fine">{{ 'cart.guest_note' | t }}</p>
+    </div>
+    <p class="drawer__live sr-only" aria-live="polite"></p>
+  </div>
+</dialog>

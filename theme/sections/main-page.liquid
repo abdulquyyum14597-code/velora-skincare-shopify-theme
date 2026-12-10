@@ -1,0 +1,7 @@
+<section class="container page-hero">
+  <h1 class="h1">{{ page.title | escape }}</h1>
+</section>
+<div class="container prose rte" style="padding-bottom: var(--s9); max-width: 760px; margin-left: 0">{{ page.content }}</div>
+{% schema %}
+{ "name": "Page", "settings": [] }
+{% endschema %}

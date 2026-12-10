@@ -1,0 +1,36 @@
+<section class="newsletter" aria-labelledby="nl-title-{{ section.id }}">
+  <div class="container newsletter__inner">
+    <div>
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 id="nl-title-{{ section.id }}" class="h2">{{ section.settings.heading | escape }}</h2>
+      <p class="muted">{{ section.settings.text | escape }}</p>
+    </div>
+    {%- form 'customer', class: 'nl-form', id: 'nl-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label for="nl-email-{{ section.id }}">{{ 'newsletter.email' | t }} <span class="req">({{ 'general.required' | t }})</span></label>
+      <div class="nl-form__row">
+        <input id="nl-email-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required aria-describedby="nl-help-{{ section.id }}">
+        <button class="btn btn--primary" type="submit">{{ section.settings.button | escape }}</button>
+      </div>
+      <p id="nl-help-{{ section.id }}" class="nl-form__help" aria-live="polite">
+        {%- if form.posted_successfully? -%}{{ 'newsletter.success' | t }}
+        {%- elsif form.errors -%}{{ form.errors.messages['email'] }}
+        {%- else -%}{{ section.settings.help | escape }}{%- endif -%}
+      </p>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Dew Letter" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "10% off your first routine." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "One email a month: what's in the next batch, what we learned from your reviews, and nothing about \"glow\"." },
+    { "type": "text", "id": "button", "label": "Button", "default": "Get 10% off" },
+    { "type": "text", "id": "help", "label": "Help text", "default": "Unsubscribe in one click. We never sell your address." }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

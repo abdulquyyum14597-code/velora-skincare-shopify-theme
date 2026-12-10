@@ -1,0 +1,11 @@
+{%- comment -%} One-tap add-on row. Usage: {% render 'addon-item', product: product %} {%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign line = product.metafields.dew.tagline.value | default: '' | split: '. ' | first
+  assign price = v.price | money_without_trailing_zeros
+-%}
+<li class="addon">
+  <a class="addon__img" href="{{ product.url }}" tabindex="-1" aria-hidden="true">{%- if product.featured_media -%}{{ product.featured_media | image_url: width: 128 | image_tag: loading: 'lazy', alt: '', width: 52, height: 64 }}{%- else -%}{% render 'bottle', product: product, uid: 'addon' %}{%- endif -%}</a>
+  <div class="addon__txt"><a href="{{ product.url }}"><strong>{{ product.title | escape }}</strong></a>{%- if line != blank -%}<span>{{ line | escape }}.</span>{%- endif -%}</div>
+  <button class="btn btn--ghost btn--sm" type="button" data-add-variant="{{ v.id }}" data-label="{{ product.title | escape }}"><span>{{ 'products.add' | t }} · {{ price }}</span><span class="sr-only">, {{ product.title | escape }}</span></button>
+</li>

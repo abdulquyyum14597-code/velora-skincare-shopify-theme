@@ -1,0 +1,39 @@
+{%- comment -%}
+  A photo slot: the merchant's image when one is picked, otherwise the matching shot from the
+  Dew Theory shoot that ships with the theme (assets/photo-<name>-<width>.webp).
+  Usage: {% render 'photo', image: section.settings.image, fallback: 'shelf', sizes: '50vw', alt: 'Shelf', eager: false %}
+  Wide fallbacks (hero-wide, shelf) come in 900/1600 or 1200/1920; portrait ones in 480/960 (4:5).
+{%- endcomment -%}
+{%- liquid
+  assign loading = 'lazy'
+  assign priority = 'auto'
+  if eager
+    assign loading = 'eager'
+    assign priority = 'high'
+  endif
+  assign alt_text = alt | default: ''
+-%}
+{%- if image != blank -%}
+  {%- assign alt_text = image.alt | default: alt_text -%}
+  {{ image | image_url: width: 1920 | image_tag: widths: '480, 800, 1200, 1600, 1920', sizes: sizes, loading: loading, fetchpriority: priority, alt: alt_text, class: class }}
+{%- elsif fallback != blank -%}
+  {%- liquid
+    case fallback
+      when 'hero-wide'
+        assign w1 = 1200
+        assign w2 = 1920
+        assign h = 1072
+      when 'shelf', 'lineup'
+        assign w1 = 900
+        assign w2 = 1600
+        assign h = 1073
+      else
+        assign w1 = 480
+        assign w2 = 960
+        assign h = 1192
+    endcase
+    assign f1 = 'photo-' | append: fallback | append: '-' | append: w1 | append: '.webp'
+    assign f2 = 'photo-' | append: fallback | append: '-' | append: w2 | append: '.webp'
+  -%}
+  <img{% if class %} class="{{ class }}"{% endif %} src="{{ f1 | asset_url }}" srcset="{{ f1 | asset_url }} {{ w1 }}w, {{ f2 | asset_url }} {{ w2 }}w" sizes="{{ sizes | default: '100vw' }}" width="{{ w2 }}" height="{{ h }}" alt="{{ alt_text | escape }}" loading="{{ loading }}" fetchpriority="{{ priority }}" decoding="async">
+{%- endif -%}

@@ -1,0 +1,55 @@
+// Exit-intent offer, sheet keyboard behaviour and the code hold expiry on the static storefront.
+import { chromium } from 'playwright';
+const BASE = process.argv[2] || 'http://localhost:4317/dew-theory';
+const C = new URL('./cache/', import.meta.url).pathname;
+const b = await chromium.launch();
+const errs = [];
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const p = await ctx.newPage();
+p.on('pageerror', (e) => errs.push(e.message));
+await p.goto(`${BASE}/product.html?handle=barrier-cream`, { waitUntil: 'networkidle' });
+const exitOut = () => p.evaluate(() => document.dispatchEvent(new MouseEvent('mouseout', { clientX: 400, clientY: 0, relatedTarget: null, bubbles: true })));
+await exitOut();
+console.log('exit before 5s (should be false):', await p.locator('#exit-offer').evaluate((d) => d.open));
+await p.waitForTimeout(5300);
+await exitOut();
+console.log('exit after 5s:', await p.locator('#exit-offer').evaluate((d) => d.open));
+await p.screenshot({ path: `${C}up-exit.png` });
+await p.locator('#exit-email').fill('nope');
+await p.locator('[data-exit-form] button[type=submit]').click();
+console.log('invalid help:', await p.locator('[data-exit-help]').innerText());
+await p.locator('#exit-email').fill('reader@example.com');
+await p.locator('[data-exit-form] button[type=submit]').click();
+await p.waitForTimeout(300);
+console.log('done shown:', await p.locator('[data-exit-done]').isVisible(), 'hold:', await p.evaluate(() => localStorage.getItem('dt-code-hold')));
+await p.keyboard.press('Escape');
+await exitOut();
+console.log('second exit (should be false):', await p.locator('#exit-offer').evaluate((d) => d.open));
+// sheet: keyboard add, Esc closes and focus returns
+await p.locator('[data-atc]').focus();
+await p.keyboard.press('Enter');
+await p.waitForTimeout(400);
+console.log('sheet focus on title:', await p.evaluate(() => document.activeElement?.hasAttribute('data-sheet-title')));
+await p.keyboard.press('Escape');
+await p.waitForTimeout(300);
+console.log('sheet hidden after Esc:', await p.locator('#added-sheet').isHidden(), 'focus back on ATC:', await p.evaluate(() => document.activeElement?.hasAttribute('data-atc')));
+// expire the hold: rewind the stored expiry, wait a tick, open the bag
+await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('dt-code-hold')); s.exp = Date.now() - 1000; localStorage.setItem('dt-code-hold', JSON.stringify(s)); });
+await p.waitForTimeout(1500);
+await p.locator('[data-open-cart]').first().click();
+await p.waitForTimeout(500);
+console.log('after expiry:', (await p.locator('.hold').innerText()).replace(/\s+/g, ' '), '|', (await p.locator('.drawer__totals').innerText()).replace(/\s+/g, ' '));
+await p.reload({ waitUntil: 'networkidle' });
+await p.waitForTimeout(5300);
+await exitOut();
+console.log('exit after reload in same session (should be false):', await p.locator('#exit-offer').evaluate((d) => d.open));
+await ctx.close();
+// mobile: never shows
+const m = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+const mp = await m.newPage();
+await mp.goto(`${BASE}/product.html?handle=barrier-cream`, { waitUntil: 'networkidle' });
+await mp.waitForTimeout(5300);
+await mp.evaluate(() => document.dispatchEvent(new MouseEvent('mouseout', { clientY: 0, relatedTarget: null, bubbles: true })));
+console.log('mobile exit (should be false):', await mp.locator('#exit-offer').evaluate((d) => d.open));
+await b.close();
+console.log('errors:', errs.length ? errs : 'none');

@@ -1,0 +1,45 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "guarantee": {
+          "type": "assurance",
+          "settings": {
+            "icon": "bottle",
+            "text": "60-day empty-bottle refund"
+          }
+        },
+        "returns": {
+          "type": "assurance",
+          "settings": {
+            "icon": "return",
+            "text": "Free returns for 30 days"
+          }
+        },
+        "delivery": {
+          "type": "delivery",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "guarantee",
+        "returns",
+        "delivery"
+      ],
+      "settings": {
+        "show_dynamic_checkout": true
+      }
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "fine": "Verified orders only. We answer every critical review."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "reviews"
+  ]
+}

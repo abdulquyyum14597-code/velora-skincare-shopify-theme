@@ -1,0 +1,52 @@
+{%- comment -%}
+  Six-question skin quiz. Recommends products from this store and adds them with one AJAX call.
+  Product data comes from the handles below, so prices and variant IDs are always live.
+{%- endcomment -%}
+<div class="container" data-quiz-root>
+  <div class="quiz">
+    <aside class="quiz__side">
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h1 class="h2">{{ section.settings.heading | escape }}</h1>
+      <p class="muted">{{ section.settings.text | escape }}</p>
+      <div class="quiz__progress" aria-hidden="true"><span style="width:0%" data-progress></span></div>
+      <p class="fine" data-progress-text aria-live="polite"></p>
+    </aside>
+    <div class="quiz__main"><form data-quiz novalidate></form></div>
+  </div>
+  {%- assign handles = 'oat-milk-cleanser,ceramide-serum,barrier-cream,spf-40-fluid,overnight-mask,the-routine' | split: ',' -%}
+  <script type="application/json" data-quiz-products>
+    {
+      "routinePrice": {{ all_products['the-routine'].price | divided_by: 100.0 | default: 124 }},
+      "routineCompare": {{ all_products['the-routine'].compare_at_price | divided_by: 100.0 | default: 146 }},
+      "products": {
+        {%- for h in handles -%}
+          {%- assign p = all_products[h] -%}
+          {{ h | json }}: {
+            "handle": {{ h | json }},
+            "title": {{ p.title | default: h | json }},
+            "image": {% if p.featured_image %}{{ p.featured_image | image_url: width: 192 | json }}{% else %}""{% endif %},
+            "price": {{ p.price | divided_by: 100.0 | default: 0 }},
+            "variantId": {{ p.selected_or_first_available_variant.id | default: 0 }},
+            "tagline": {{ p.metafields.dew.tagline.value | default: '' | json }},
+            "stepName": {{ p.metafields.dew.step_name.value | default: '' | json }},
+            "shape": {{ p.metafields.dew.shape.value | default: '' | json }},
+            "tint": {{ p.metafields.dew.tint.value | default: '' | json }},
+            "size": {{ p.metafields.dew.size.value | default: '' | json }},
+            "step": {{ p.metafields.dew.step.value | default: 0 }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      }
+    }
+  </script>
+</div>
+{% schema %}
+{
+  "name": "Skin quiz",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Skin quiz" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Six questions. Then a routine, not a sales pitch." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "We ask how your skin behaves, not what type a magazine says it is. If one product covers it, we'll say so." }
+  ],
+  "presets": [{ "name": "Skin quiz" }]
+}
+{% endschema %}

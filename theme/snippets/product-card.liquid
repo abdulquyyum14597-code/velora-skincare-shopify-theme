@@ -1,0 +1,78 @@
+{%- comment -%}
+  Product card: packshot on the formula's tinted paper, the second photo (texture) on hover,
+  stars from metafields, quiet badges from tags, one-tap add.
+  Usage: {% render 'product-card', product: product, feature: false %}
+  Without product media it falls back to the drawn bottle.
+{%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign rating = product.metafields.reviews.rating.value.rating | default: product.metafields.dew.rating.value
+  assign count = product.metafields.reviews.rating_count.value | default: product.metafields.dew.review_count.value
+  assign tag_badge = ''
+  if product.tags contains 'bestseller'
+    assign tag_badge = 'products.badge_bestseller' | t
+  elsif product.tags contains 'back-in-stock'
+    assign tag_badge = 'products.badge_back' | t
+  elsif product.tags contains 'new'
+    assign tag_badge = 'products.badge_new' | t
+  endif
+  assign tint = 'paper'
+  case product.metafields.dew.shape.value
+    when 'tube'
+      assign tint = 'sage'
+    when 'dropper'
+      assign tint = 'mist'
+    when 'jar'
+      assign tint = 'sand'
+    when 'fluid'
+      assign tint = 'apricot'
+  endcase
+  if product.handle contains 'overnight-mask'
+    assign tint = 'lilac'
+  endif
+  assign sizes = '(min-width: 1100px) 25vw, (min-width: 600px) 33vw, 50vw'
+  if feature
+    assign sizes = '(min-width: 900px) 50vw, 100vw'
+  endif
+-%}
+{%- unless product.tags contains 'gift' -%}
+<li class="card{% if feature %} card--feature{% endif %}" data-tint="{{ tint }}">
+  <div class="card__media">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 1200 | image_tag: widths: '360, 480, 720, 960, 1200', sizes: sizes, loading: 'lazy', class: 'ph ph--main', alt: product.featured_media.alt | default: product.title }}
+      {%- if product.media.size > 1 and feature != true -%}
+        {{ product.media[1] | image_url: width: 960 | image_tag: widths: '360, 480, 720, 960', sizes: sizes, loading: 'lazy', class: 'ph ph--hover', alt: '' }}
+      {%- endif -%}
+    {%- else -%}
+      {% render 'bottle', product: product, uid: 'card' %}
+    {%- endif -%}
+    {%- if product.compare_at_price > product.price -%}
+      {%- assign save = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+      <span class="card__badge">{{ 'products.save_percent' | t: percent: save }}</span>
+    {%- elsif tag_badge != blank -%}
+      <span class="card__badge">{{ tag_badge }}</span>
+    {%- endif -%}
+  </div>
+  <div class="card__body">
+    <div class="card__row">
+      <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+      <span class="card__price">{{ product.price | money_without_trailing_zeros }}{%- if product.compare_at_price > product.price %} <s>{{ product.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}</span>
+    </div>
+    {%- if product.metafields.dew.tagline != blank -%}
+      <p class="card__line">{{ product.metafields.dew.tagline.value | escape }}</p>
+    {%- endif -%}
+    <div class="card__row card__row--foot">
+      {%- if rating != blank and count > 0 -%}
+        <span class="card__rating">{% render 'stars', rating: rating, size: 12 %} <span>{{ rating }} · {{ count }}</span></span>
+      {%- else -%}
+        <span class="card__rating card__rating--new">{{ product.metafields.dew.size.value | default: '' | split: ' / ' | first }}</span>
+      {%- endif -%}
+      {%- if product.has_only_default_variant and v.available -%}
+        <button class="card__add" type="button" data-add-variant="{{ v.id }}" data-label="{{ product.title | escape }}" aria-label="{{ 'products.add_named' | t: title: product.title, price: product.price | money_without_trailing_zeros }}"><span aria-hidden="true">+</span> {{ 'products.add' | t }}</button>
+      {%- else -%}
+        <a class="card__add" href="{{ product.url }}">{{ 'products.choose' | t }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</li>
+{%- endunless -%}

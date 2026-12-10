@@ -1,0 +1,16 @@
+{%- comment -%}
+  Post-add sheet: appears after "Add to bag" on product pages with one relevant add-on
+  (the product's dew.post_add handles, first one not already in the bag). Non-modal,
+  never blocks checkout, closes with Esc. Filled by dew-theme.js.
+{%- endcomment -%}
+<div class="sheet" id="added-sheet" role="dialog" aria-modal="false" aria-labelledby="sheet-title" data-lenis-prevent hidden>
+  <div class="sheet__head">
+    <p class="sheet__title" id="sheet-title" tabindex="-1" data-sheet-title>{{ 'cart.added' | t }}</p>
+    <button class="icon-btn icon-btn--sm" type="button" data-sheet-close aria-label="{{ 'general.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+  </div>
+  <div class="sheet__body" data-sheet-body></div>
+  <div class="sheet__foot">
+    <button class="btn btn--ghost" type="button" data-sheet-bag>{{ 'cart.view_bag' | t }}</button>
+    <button class="btn btn--primary" type="button" data-sheet-checkout>{{ 'cart.checkout' | t }}</button>
+  </div>
+</div>

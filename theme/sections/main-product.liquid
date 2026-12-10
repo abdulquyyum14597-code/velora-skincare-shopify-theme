@@ -1,0 +1,323 @@
+{%- comment -%}
+  Product template, Dew Theory style.
+  Gallery: product photos (packshot, texture, in hand, on skin) as a tablist with arrows and swipe;
+  a Shopify 3D model, when uploaded, leads via model-viewer.
+  Buy box: size, one-time vs subscribe-and-save (selling plans), +/- quantity,
+  AJAX add (then the post-add sheet), Shop Pay Installments (payment_terms), dynamic
+  checkout, real low-stock line, risk-reversal row (blocks), shipping-cutoff countdown,
+  'start smaller' downsell, usually-bought-together bundle, complete-it add-ons
+  (curated → Shopify complementary recommendations), accordions, sticky add-to-cart,
+  recently viewed.
+  Metafields (all optional, single line text with handles): dew.bundle, dew.includes,
+  dew.complements, dew.downsell, dew.post_add.
+{%- endcomment -%}
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign m = product.metafields.dew
+  assign is_gift = false
+  if product.tags contains 'gift'
+    assign is_gift = true
+  endif
+  assign badge = ''
+  if product.tags contains 'bestseller'
+    assign badge = 'products.badge_bestseller' | t
+  elsif product.tags contains 'back-in-stock'
+    assign badge = 'products.badge_back' | t
+  elsif product.tags contains 'new'
+    assign badge = 'products.badge_new' | t
+  endif
+  assign downsell = nil
+  if m.downsell != blank
+    assign downsell = all_products[m.downsell.value]
+  elsif settings.downsell_product != blank and settings.downsell_product.price < product.price
+    assign downsell = settings.downsell_product
+  endif
+  if downsell.id == product.id
+    assign downsell = nil
+  endif
+  assign bundle = nil
+  if m.bundle != blank
+    assign bundle = all_products[m.bundle.value]
+  endif
+  assign comp_handles = m.complements.value | default: '' | split: ','
+  assign has_model = false
+  for media in product.media
+    if media.media_type == 'model'
+      assign has_model = true
+    endif
+  endfor
+  assign tint = 'paper'
+  case m.shape.value
+    when 'tube'
+      assign tint = 'sage'
+    when 'dropper'
+      assign tint = 'mist'
+    when 'jar'
+      assign tint = 'sand'
+    when 'fluid'
+      assign tint = 'apricot'
+  endcase
+  if product.handle contains 'overnight-mask'
+    assign tint = 'lilac'
+  endif
+-%}
+<div class="container">
+  <nav class="crumbs fine" aria-label="{{ 'general.breadcrumb' | t }}" style="padding-top: 16px">
+    <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> / <a href="{{ routes.all_products_collection_url }}">{{ 'collections.all' | t }}</a> / <span aria-current="page">{{ product.title | escape }}</span>
+  </nav>
+  <div class="pdp" data-tint="{{ tint }}">
+    <section class="pdp__gallery" aria-label="{{ 'products.images' | t }}">
+      <div class="thumbs" role="tablist" aria-label="{{ 'products.choose_image' | t }}" data-thumbs>
+        {%- assign i = 0 -%}
+        {%- if has_model -%}
+          <button type="button" role="tab" id="t0" aria-controls="s0" aria-selected="true" aria-label="{{ 'products.view_3d' | t }}">{% render 'bottle', product: product, uid: 'thumb' %}</button>
+          {%- assign i = 1 -%}
+        {%- endif -%}
+        {%- for media in product.media -%}
+          {%- if media.media_type == 'image' -%}
+            <button type="button" role="tab" id="t{{ i }}" aria-controls="s{{ i }}" aria-selected="{% if i == 0 %}true{% else %}false{% endif %}" tabindex="{% if i == 0 %}0{% else %}-1{% endif %}" aria-label="{{ media.alt | escape }}">{{ media | image_url: width: 144 | image_tag: loading: 'lazy', alt: '' }}</button>
+            {%- assign i = i | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      <div class="slides">
+        {%- assign i = 0 -%}
+        {%- if has_model -%}
+          {%- for media in product.media -%}
+            {%- if media.media_type == 'model' -%}
+              <div class="slide is-on" role="tabpanel" id="s0" aria-labelledby="t0">{{ media | model_viewer_tag: image_size: '1024x', reveal: 'auto', camera-controls: true, auto-rotate: true }}</div>
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- assign i = 1 -%}
+        {%- endif -%}
+        {%- for media in product.media -%}
+          {%- if media.media_type == 'image' -%}
+            <div class="slide{% if i == 0 %} is-on{% endif %}" role="tabpanel" id="s{{ i }}" aria-labelledby="t{{ i }}">
+              {%- if i == 0 -%}{%- assign ld = 'eager' -%}{%- else -%}{%- assign ld = 'lazy' -%}{%- endif -%}
+              {{ media | image_url: width: 1400 | image_tag: widths: '600, 900, 1200, 1400', sizes: '(min-width: 900px) 50vw, 100vw', loading: ld, alt: media.alt }}
+              <p class="slide__cap"><span>{{ forloop.index }} / {{ product.media.size }}</span></p>
+            </div>
+            {%- assign i = i | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if i == 0 -%}
+          <div class="slide is-on">{% render 'bottle', product: product, uid: 'main' %}</div>
+        {%- endif -%}
+      </div>
+      {%- if i > 1 -%}
+        <div class="gal-nav"><button class="icon-btn icon-btn--ring icon-btn--glass" type="button" data-gal-prev aria-label="{{ 'products.prev_image' | t }}">{% render 'icon', icon: 'arrowL' %}</button><button class="icon-btn icon-btn--ring icon-btn--glass" type="button" data-gal-next aria-label="{{ 'products.next_image' | t }}">{% render 'icon', icon: 'arrow' %}</button></div>
+      {%- endif -%}
+    </section>
+
+    <section class="pdp__info" aria-labelledby="pdp-title">
+      <div>
+        <p class="eyebrow pdp__eyebrow">
+          {%- if m.step_name != blank -%}<span>{% if m.step.value > 0 %}{{ 'products.step' | t: step: m.step.value }} · {% endif %}{{ m.step_name }}</span>{%- endif -%}
+          {%- if badge != blank -%}<span class="tag-badge">{{ badge }}</span>{%- endif -%}
+        </p>
+        <h1 id="pdp-title" class="pdp__title">{{ product.title | escape }}</h1>
+        {%- if m.rating != blank and m.review_count.value > 0 -%}
+          <a class="pdp__rating" href="#reviews">{% render 'stars', rating: m.rating.value %} <span><strong>{{ m.rating.value }}</strong> · {{ 'reviews.count' | t: count: m.review_count.value }}</span></a>
+        {%- else -%}
+          <p class="pdp__rating">{{ 'products.no_reviews' | t }}</p>
+        {%- endif -%}
+      </div>
+      <p class="pdp__price" aria-live="polite" data-price>
+        <span>{{ current.price | money_without_trailing_zeros }}</span>
+        {%- if current.compare_at_price > current.price -%}<s><span class="sr-only">{{ 'products.regular_price' | t }} </span>{{ current.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+      </p>
+      {%- if m.tagline != blank -%}<p class="muted">{{ m.tagline | escape }}</p>{%- endif -%}
+      {%- if m.key_ingredients != blank -%}
+        <div class="pdp__keys">{%- for k in m.key_ingredients.value -%}<span class="chip">{{ k | escape }}</span>{%- endfor -%}{%- if m.size != blank -%}<span class="chip">{{ m.size | escape }}</span>{%- endif -%}</div>
+      {%- endif -%}
+
+      {%- form 'product', product, class: 'pdp__form', data-product-form: '', data-title: product.title, data-handle: product.handle, data-post-add: m.post_add.value, data-low-stock: settings.low_stock_threshold, data-sub-discount: section.settings.sub_discount, novalidate: 'novalidate' -%}
+        <div class="installments">{{ form | payment_terms }}</div>
+        <fieldset class="opt-group"{% if product.has_only_default_variant %} hidden{% endif %}>
+          <legend>{{ product.options.first | escape }}</legend>
+          <div class="sizes">
+            {%- for v in product.variants -%}
+              <label><input type="radio" name="id" value="{{ v.id }}" data-price="{{ v.price }}" data-compare="{{ v.compare_at_price }}" data-available="{{ v.available }}" data-stock="{% if v.inventory_management == 'shopify' %}{{ v.inventory_quantity }}{% endif %}" {% if v.id == current.id %}checked{% endif %} {% unless v.available %}disabled{% endunless %}><span>{{ v.title | escape }} · {{ v.price | money_without_trailing_zeros }}
+              {%- if v.compare_at_price > v.price -%}{%- assign vs = v.compare_at_price | minus: v.price | money_without_trailing_zeros -%} <em class="sizes__save">{{ 'products.size_save' | t: amount: vs }}</em>{%- endif -%}</span></label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+
+        {%- if product.selling_plan_groups.size > 0 -%}
+          <fieldset class="opt-group"><legend>{{ 'products.how_buy' | t }}</legend>
+            <div class="plans">
+              {%- unless product.requires_selling_plan -%}
+                <label class="plan"><input type="radio" name="selling_plan" value="" checked><span class="plan__box"><span><span class="plan__t">{{ 'products.one_time' | t }}</span></span><span class="plan__p" data-plan-price="once"></span></span></label>
+              {%- endunless -%}
+              {%- for group in product.selling_plan_groups -%}
+                {%- for plan in group.selling_plans -%}
+                  <label class="plan"><input type="radio" name="selling_plan" value="{{ plan.id }}"{% if product.requires_selling_plan and forloop.first %} checked{% endif %}><span class="plan__box"><span><span class="plan__t">{{ plan.name | escape }}</span></span><span class="plan__p" data-plan-price="sub"></span><span class="plan__d">{{ 'products.sub_note' | t }}</span></span></label>
+                {%- endfor -%}
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        <div class="buy-row" data-buy-row>
+          <div class="stepper stepper--lg" role="group" aria-label="{{ 'products.quantity' | t }}">
+            <button type="button" class="stepper__btn" data-q="-1" aria-label="{{ 'products.decrease' | t }}">{% render 'icon', icon: 'minus' %}</button>
+            <input class="stepper__val" type="number" name="quantity" value="1" min="1" max="9" aria-label="{{ 'products.quantity' | t }}" style="width:32px;border:0;background:none;text-align:center">
+            <button type="button" class="stepper__btn" data-q="1" aria-label="{{ 'products.increase' | t }}">{% render 'icon', icon: 'plus' %}</button>
+          </div>
+          {%- if is_gift -%}
+            {%- assign gift_at = settings.gift_threshold | times: 100 | money_without_trailing_zeros -%}
+            <button class="btn btn--primary btn--lg" type="button" disabled>{{ 'products.gift_only' | t: amount: gift_at }}</button>
+          {%- else -%}
+          <button class="btn btn--primary btn--lg" type="submit" data-atc {% unless current.available %}disabled{% endunless %}>
+            {%- if current.available %}{{ 'products.add_to_bag' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif -%}
+          </button>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.show_dynamic_checkout and is_gift == false -%}
+          <div class="express-pdp">{{ form | payment_button }}</div>
+        {%- endif -%}
+      {%- endform -%}
+
+      <p class="stock-note" data-stock hidden></p>
+      <div class="eta" data-eta>{% render 'icon', icon: 'truck' %}<span data-eta-text>{{ 'products.eta_fallback' | t }}</span></div>
+      {%- if section.blocks.size > 0 -%}
+        <ul class="assure" role="list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              {%- case block.type -%}
+                {%- when 'delivery' -%}{% render 'icon', icon: 'truck' %}<span>{{ 'products.arrives_by' | t }} <span data-eta-date>{{ 'products.eta_fallback' | t }}</span></span>
+                {%- else -%}{% render 'icon', icon: block.settings.icon %}<span>{{ block.settings.text | escape }}</span>
+              {%- endcase -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if downsell != blank and downsell.available -%}
+        {%- assign ds_price = downsell.price | money_without_trailing_zeros -%}
+        <p class="downsell-link">{{ 'products.start_smaller' | t }} <a href="{{ downsell.url }}">{{ 'products.start_with_link' | t: title: downsell.title, price: ds_price }}</a></p>
+      {%- endif -%}
+
+      {%- if bundle != blank and bundle.available and bundle.id != product.id -%}
+        {%- liquid
+          assign bv = bundle.selected_or_first_available_variant
+          assign parts = bundle.metafields.dew.includes.value | default: '' | split: ','
+          assign part_count = parts.size
+          if part_count == 0
+            assign part_count = 2
+          endif
+          assign add_label_price = bv.price | money_without_trailing_zeros
+        -%}
+        <div class="fbt">
+          <p class="eyebrow">{{ 'products.bought_together' | t }}</p>
+          {%- if parts.size > 0 -%}
+            <div class="fbt__row">
+              {%- for h in parts -%}
+                {%- assign q = all_products[h] -%}
+                {%- if q != blank -%}
+                  {%- unless forloop.first -%}<span class="fbt__plus" aria-hidden="true">+</span>{%- endunless -%}
+                  <a class="fbt__item" href="{{ q.url }}">{% render 'bottle', product: q, uid: 'fbt' %}<span>{{ q.title | escape }}</span></a>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+          <div class="fbt__buy">
+            <p><strong>{{ bundle.title | escape }}</strong> <span class="fbt__price">{{ bv.price | money_without_trailing_zeros }}</span>
+              {%- if bv.compare_at_price > bv.price -%} <s>{{ bv.compare_at_price | money_without_trailing_zeros }}</s> <span class="save">{{ 'products.save' | t }} {{ bv.compare_at_price | minus: bv.price | money_without_trailing_zeros }}</span>{%- endif -%}</p>
+            <button class="btn btn--ghost" type="button" data-add-variant="{{ bv.id }}" data-label="{{ bundle.title | escape }}" data-handle="{{ bundle.handle }}">{{ 'products.add_all' | t: n: part_count, price: add_label_price }}</button>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <section class="complete" aria-labelledby="complete-{{ section.id }}" data-complete>
+        <h2 class="eyebrow" id="complete-{{ section.id }}">{{ 'products.complete_it' | t }}</h2>
+        {%- if comp_handles.size > 0 or section.settings.complements != blank -%}
+          <ul class="complete__list" role="list">
+            {%- if comp_handles.size > 0 -%}
+              {%- for h in comp_handles limit: 3 -%}{%- assign q = all_products[h] -%}{%- if q != blank and q.available and q.id != product.id -%}{% render 'addon-item', product: q %}{%- endif -%}{%- endfor -%}
+            {%- else -%}
+              {%- for q in section.settings.complements limit: 3 -%}{%- if q.available and q.id != product.id -%}{% render 'addon-item', product: q %}{%- endif -%}{%- endfor -%}
+            {%- endif -%}
+          </ul>
+        {%- else -%}
+          <div data-recs-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit=3&section_id=complements"></div>
+        {%- endif -%}
+      </section>
+
+      <div class="accs">
+        {%- if m.how_to_use != blank -%}<details class="acc"><summary>{{ 'products.how_to_use' | t }} {% render 'icon', icon: 'chevron' %}</summary><div class="acc__body"><div><p>{{ m.how_to_use | escape }}</p></div></div></details>{%- endif -%}
+        {%- if m.inci != blank -%}<details class="acc"><summary>{{ 'products.ingredients' | t }} {% render 'icon', icon: 'chevron' %}</summary><div class="acc__body"><div><p>{{ m.inci | escape }}</p></div></div></details>{%- endif -%}
+        {%- if m.clinical != blank -%}<details class="acc"><summary>{{ 'products.clinical' | t }} {% render 'icon', icon: 'chevron' %}</summary><div class="acc__body"><div><p>{{ m.clinical | escape }}</p></div></div></details>{%- endif -%}
+        <details class="acc"><summary>{{ 'products.shipping_guarantee' | t }} {% render 'icon', icon: 'chevron' %}</summary><div class="acc__body"><div>{{ section.settings.shipping_text }}</div></div></details>
+      </div>
+      <ul class="trust" role="list">
+        <li>{% render 'icon', icon: 'shield' %}{{ 'products.trust_fragrance' | t }}</li>
+        <li>{% render 'icon', icon: 'bottle' %}{{ 'products.trust_guarantee' | t }}</li>
+        <li>{% render 'icon', icon: 'bag' %}{{ 'products.trust_guest' | t }}</li>
+        <li>{% render 'icon', icon: 'truck' %}{{ 'products.trust_shipping' | t: amount: settings.free_shipping_threshold }}</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<section class="section pdp-about" aria-labelledby="about-{{ section.id }}">
+  <div class="container about__grid">
+    <figure class="about__media">
+      {%- assign about_media = product.media[1] | default: product.featured_media -%}
+      {%- if about_media -%}{{ about_media | image_url: width: 1200 | image_tag: widths: '480, 800, 1200', sizes: '(min-width: 900px) 40vw, 100vw', loading: 'lazy', alt: about_media.alt }}{%- endif -%}
+    </figure>
+    <div class="about__copy"><p class="eyebrow">{{ 'products.why_it_works' | t }}</p><h2 id="about-{{ section.id }}" class="h2">{{ m.why_heading | default: product.title }}</h2><div class="prose rte">{{ product.description }}</div></div>
+  </div>
+</section>
+
+{%- if settings.recently_viewed -%}
+  <section class="recent section" data-recent aria-labelledby="recent-{{ section.id }}" hidden>
+    <div class="container"><h2 id="recent-{{ section.id }}" class="h3">{{ 'products.recently_viewed' | t }}</h2><ul class="recent__list" role="list" data-recent-list></ul></div>
+  </section>
+{%- endif -%}
+
+<div class="sticky-atc" data-sticky aria-hidden="true">
+  <div class="container sticky-atc__inner">
+    <p class="sticky-atc__name">{{ product.title | escape }}</p>
+    <button class="btn btn--primary" type="button" data-sticky-btn tabindex="-1">{{ 'products.add' | t }}</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "description": {{ product.description | strip_html | json }},
+    "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+    "sku": {{ current.sku | json }},
+    {%- if product.featured_image -%}"image": {{ product.featured_image | image_url: width: 1200 | prepend: 'https:' | json }},{%- endif -%}
+    "offers": {
+      "@type": "Offer",
+      "price": {{ current.price | divided_by: 100.0 | json }},
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "availability": "https://schema.org/{% if current.available %}InStock{% else %}OutOfStock{% endif %}",
+      "url": {{ request.origin | append: product.url | json }}
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "blocks": [
+    { "type": "assurance", "name": "Assurance", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "bottle", "options": [ { "value": "bottle", "label": "Bottle" }, { "value": "return", "label": "Return" }, { "value": "shield", "label": "Shield" }, { "value": "truck", "label": "Truck" }, { "value": "bag", "label": "Bag" }, { "value": "gift", "label": "Gift" } ] },
+      { "type": "text", "id": "text", "label": "Text", "default": "60-day empty-bottle refund" }
+    ] },
+    { "type": "delivery", "name": "Delivery date", "limit": 1, "settings": [ { "type": "paragraph", "content": "Arrival date from Theme settings → Shipping cutoff." } ] }
+  ],
+  "settings": [
+    { "type": "range", "id": "sub_discount", "label": "Subscribe-and-save discount shown (%)", "min": 0, "max": 30, "step": 1, "default": 10, "info": "Match the discount set in your subscription app's selling plan." },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout button", "default": true, "info": "Shop Pay or the shopper's preferred wallet, as enabled in Settings → Payments." },
+    { "type": "product_list", "id": "complements", "label": "'Complete it' products (fallback)", "limit": 3, "info": "Used when a product has no dew.complements metafield. Leave empty to use Shopify's complementary recommendations (Search & Discovery app), then related products." },
+    { "type": "richtext", "id": "shipping_text", "label": "Shipping and guarantee", "default": "<p>Free shipping over $60, otherwise $5.95. Orders before 2 pm ET on weekdays ship the same day from Columbus, OH; ground delivery takes 3 business days.</p><p>Use it for up to 60 days. If it didn't help, email us and we refund it, empty bottle or not.</p>" }
+  ]
+}
+{% endschema %}

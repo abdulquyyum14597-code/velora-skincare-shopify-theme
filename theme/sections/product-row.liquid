@@ -1,0 +1,28 @@
+{%- comment -%} A row of product cards: the formulas, a curated list. {%- endcomment -%}
+<section class="section best" aria-labelledby="best-{{ section.id }}">
+  <div class="container">
+    <div class="section__head section__head--split">
+      <div><p class="eyebrow">{{ section.settings.eyebrow | escape }}</p><h2 id="best-{{ section.id }}" class="h2">{{ section.settings.heading }}</h2></div>
+      {%- if section.settings.link_label != blank -%}<a class="textlink" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.link_label | escape }}</a>{%- endif -%}
+    </div>
+    <ul class="grid grid--best" role="list">
+      {%- for product in section.settings.products -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product row",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Start here" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "The five formulas." },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 5 },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all, including sets" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Product row" }]
+}
+{% endschema %}

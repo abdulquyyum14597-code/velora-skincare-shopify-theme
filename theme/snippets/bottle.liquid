@@ -1,0 +1,96 @@
+{%- comment -%}
+  Product bottle illustration (our own SVG). Reads product.metafields.dew.{shape,tint,size,step};
+  falls back to the Dew Theory catalogue by handle so it works before metafields exist.
+  Usage: {% render 'bottle', product: product, uid: section.id %}
+{%- endcomment -%}
+{%- liquid
+  assign shape = product.metafields.dew.shape.value
+  assign tint = product.metafields.dew.tint.value
+  assign size = product.metafields.dew.size.value
+  assign step = product.metafields.dew.step.value
+  if shape == blank
+    case product.handle
+      when 'oat-milk-cleanser'
+        assign shape = 'tube'
+        assign tint = '#B9C3AE'
+        assign size = '150 ml / 5 fl oz'
+        assign step = 1
+      when 'ceramide-serum'
+        assign shape = 'dropper'
+        assign tint = '#B7C6CF'
+        assign size = '30 ml / 1 fl oz'
+        assign step = 2
+      when 'barrier-cream'
+        assign shape = 'jar'
+        assign tint = '#D9C7AE'
+        assign size = '50 ml / 1.7 fl oz'
+        assign step = 3
+      when 'spf-40-fluid'
+        assign shape = 'fluid'
+        assign tint = '#E8BE9C'
+        assign size = '50 ml / 1.7 fl oz'
+        assign step = 3
+      when 'overnight-mask'
+        assign shape = 'jar'
+        assign tint = '#C7BACB'
+        assign size = '75 ml / 2.5 fl oz'
+        assign step = 0
+      when 'the-routine'
+        assign shape = 'bundle'
+        assign tint = '#E9DDD3'
+        assign size = '4 full sizes'
+        assign step = 0
+      when 'ceramide-serum-travel'
+        assign shape = 'dropper'
+        assign tint = '#B7C6CF'
+        assign size = '10 ml / 0.34 fl oz'
+        assign step = 2
+      when 'seven-day-kit'
+        assign shape = 'bundle'
+        assign tint = '#E9DDD3'
+        assign size = '4 minis, 7 days'
+        assign step = 0
+      when 'repair-duo'
+        assign shape = 'bundle'
+        assign tint = '#E9DDD3'
+        assign size = '2 full sizes'
+        assign step = 0
+      when 'overnight-mask-mini'
+        assign shape = 'jar'
+        assign tint = '#C7BACB'
+        assign size = '15 ml / 0.5 fl oz'
+        assign step = 0
+    endcase
+  endif
+  assign step_label = ''
+  if step > 0
+    assign step_label = '0' | append: step
+  endif
+  assign label = product.metafields.dew.label.value | default: product.title
+  assign words = label | split: ' '
+  if words.size > 2
+    assign l2 = words | last
+    assign l1 = label | remove_last: l2 | strip
+  else
+    assign l1 = words | first
+    assign l2 = words | last
+    if words.size == 1
+      assign l2 = ''
+    endif
+  endif
+  assign uid = uid | default: product.id | append: product.id
+-%}
+{%- case shape -%}
+  {%- when 'tube' -%}
+    <svg class="bottle " viewBox="0 0 200 360" role="img"><title>L1PLACE L2PLACE</title><defs> <linearGradient id="g{{ uid }}" x1="0" x2="1"> <stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/> <stop offset=".34" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#000" stop-opacity=".02"/> <stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient> <linearGradient id="h{{ uid }}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient> </defs> <ellipse cx="100" cy="342" rx="58" ry="7" fill="#3B2A24" opacity=".12"/><path d="M40 30h120v16H40z" fill="{{ tint }}"/><path d="M40 34h120" stroke="#000" stroke-opacity=".12" stroke-dasharray="2 3"/> <path d="M42 46h116c0 96-6 186-26 246H68C48 232 42 142 42 46Z" fill="{{ tint }}"/> <path d="M42 46h116c0 96-6 186-26 246H68C48 232 42 142 42 46Z" fill="url(#g{{ uid }})"/> <rect x="66" y="292" width="68" height="48" rx="6" fill="#3B2A24"/><rect x="66" y="292" width="68" height="48" rx="6" fill="url(#h{{ uid }})"/> <rect x="54" y="96" width="92" height="120" rx="3" fill="#FBF8F4"/> <text x="64" y="113" class="lbl-brand" fill="#3B2A24">DEW THEORY</text> <text x="136" y="113" class="lbl-brand" text-anchor="end" fill="#3B2A24">{{ step_label }}</text> <text x="64" y="142" class="lbl-name" fill="#3B2A24">{{ l1 }}</text> <text x="64" y="162" class="lbl-name" fill="#3B2A24">{{ l2 }}</text> <text x="64" y="206" class="lbl-sub" fill="#3B2A24">{{ size }}</text></svg>
+  {%- when 'dropper' -%}
+    <svg class="bottle " viewBox="0 0 200 360" role="img"><title>L1PLACE L2PLACE</title><defs> <linearGradient id="g{{ uid }}" x1="0" x2="1"> <stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/> <stop offset=".34" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#000" stop-opacity=".02"/> <stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient> <linearGradient id="h{{ uid }}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient> </defs> <ellipse cx="100" cy="342" rx="58" ry="7" fill="#3B2A24" opacity=".12"/><rect x="86" y="18" width="28" height="74" rx="14" fill="#3B2A24"/><rect x="86" y="18" width="28" height="74" rx="14" fill="url(#h{{ uid }})"/> <rect x="76" y="84" width="48" height="40" rx="4" fill="#FBF8F4"/><rect x="76" y="84" width="48" height="40" rx="4" fill="url(#h{{ uid }})" opacity=".5"/> <path d="M84 124h32v16c0 6 34 12 34 34v156a10 10 0 0 1-10 10H60a10 10 0 0 1-10-10V174c0-22 34-28 34-34v-16Z" fill="{{ tint }}"/> <path d="M84 124h32v16c0 6 34 12 34 34v156a10 10 0 0 1-10 10H60a10 10 0 0 1-10-10V174c0-22 34-28 34-34v-16Z" fill="url(#g{{ uid }})"/> <rect x="97" y="124" width="6" height="180" rx="3" fill="#fff" opacity=".35"/> <rect x="58" y="196" width="84" height="112" rx="3" fill="#FBF8F4"/> <text x="68" y="213" class="lbl-brand" fill="#3B2A24">DEW THEORY</text> <text x="68" y="236" class="lbl-name" fill="#3B2A24">{{ l1 }}</text> <text x="68" y="254" class="lbl-name" fill="#3B2A24">{{ l2 }}</text> <text x="68" y="298" class="lbl-sub" fill="#3B2A24">{{ size }}</text></svg>
+  {%- when 'jar' -%}
+    <svg class="bottle " viewBox="0 0 200 360" role="img"><title>L1PLACE L2PLACE</title><defs> <linearGradient id="g{{ uid }}" x1="0" x2="1"> <stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/> <stop offset=".34" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#000" stop-opacity=".02"/> <stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient> <linearGradient id="h{{ uid }}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient> </defs> <ellipse cx="100" cy="342" rx="78" ry="7" fill="#3B2A24" opacity=".12"/><rect x="34" y="176" width="132" height="46" rx="8" fill="#3B2A24"/><rect x="34" y="176" width="132" height="46" rx="8" fill="url(#h{{ uid }})"/> <path d="M34 214h132v8H34z" fill="#000" opacity=".2"/> <path d="M30 222h140v106a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12V222Z" fill="{{ tint }}"/> <path d="M30 222h140v106a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12V222Z" fill="url(#g{{ uid }})"/> <rect x="48" y="238" width="104" height="88" rx="3" fill="#FBF8F4"/> <text x="58" y="255" class="lbl-brand" fill="#3B2A24">DEW THEORY</text> <text x="142" y="255" class="lbl-brand" text-anchor="end" fill="#3B2A24">{{ step_label }}</text> <text x="58" y="278" class="lbl-name" fill="#3B2A24">{{ l1 }}</text> <text x="58" y="296" class="lbl-name" fill="#3B2A24">{{ l2 }}</text> <text x="58" y="316" class="lbl-sub" fill="#3B2A24">{{ size }}</text></svg>
+  {%- when 'fluid' -%}
+    <svg class="bottle " viewBox="0 0 200 360" role="img"><title>L1PLACE L2PLACE</title><defs> <linearGradient id="g{{ uid }}" x1="0" x2="1"> <stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/> <stop offset=".34" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#000" stop-opacity=".02"/> <stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient> <linearGradient id="h{{ uid }}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient> </defs> <ellipse cx="100" cy="342" rx="58" ry="7" fill="#3B2A24" opacity=".12"/><rect x="74" y="22" width="52" height="84" rx="10" fill="#FBF8F4"/><rect x="74" y="22" width="52" height="84" rx="10" fill="url(#h{{ uid }})" opacity=".6"/> <path d="M74 90h52" stroke="#000" stroke-opacity=".12"/> <path d="M66 106h68c6 0 10 4 10 10v214a10 10 0 0 1-10 10H66a10 10 0 0 1-10-10V116c0-6 4-10 10-10Z" fill="{{ tint }}"/> <path d="M66 106h68c6 0 10 4 10 10v214a10 10 0 0 1-10 10H66a10 10 0 0 1-10-10V116c0-6 4-10 10-10Z" fill="url(#g{{ uid }})"/> <rect x="62" y="170" width="76" height="128" rx="3" fill="#FBF8F4"/> <text x="72" y="187" class="lbl-brand" fill="#3B2A24">DEW THEORY</text> <text x="72" y="210" class="lbl-name" fill="#3B2A24">{{ l1 }}</text> <text x="72" y="228" class="lbl-name" fill="#3B2A24">{{ l2 }}</text> <text x="72" y="288" class="lbl-sub" fill="#3B2A24">{{ size }}</text></svg>
+  {%- when 'bundle' -%}
+    <svg class="bottle bundle" viewBox="0 0 400 360" role="img"><title>The Routine: four bottles</title><g transform="translate(-30.0 75.4) scale(0.791)"><title>Oat Milk Cleanser</title><defs> <linearGradient id="g9" x1="0" x2="1"> <stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/> <stop offset=".34" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#000" stop-opacity=".02"/> <stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient> <linearGradient id="ha" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient> </defs> <ellipse cx="100" cy="342" rx="58" ry="7" fill="#3B2A24" opacity=".12"/><path d="M40 30h120v16H40z" fill="#B9C3AE"/><path d="M40 34h120" stroke="#000" stroke-opacity=".12" stroke-dasharray="2 3"/> <path d="M42 46h116c0 96-6 186-26 246H68C48 232 42 142 42 46Z" fill="#B9C3AE"/> <path d="M42 46h116c0 96-6 186-26 246H68C48 232 42 142 42 46Z" fill="url(#g9)"/> <rect x="66" y="292" width="68" height="48" rx="6" fill="#3B2A24"/><rect x="66" y="292" width="68" height="48" rx="6" fill="url(#ha)"/> <rect x="54" y="96" width="92" height="120" rx="3" fill="#FBF8F4"/> <text x="64" y="113" class="lbl-brand" fill="#3B2A24">DEW THEORY</text> <text x="136" y="113" class="lbl-brand" text-anchor="end" fill="#3B2A24">01</text> <text x="64" y="142" class="lbl-name" fill="#3B2A24">Oat Milk</text> <text x="64" y="162" class="lbl-name" fill="#3B2A24">Cleanser</text> <text x="64" y="206" class="lbl-sub" fill="#3B2A24">150 ml / 5 fl oz</text></g><g transform="translate(70.1 75.4) scale(0.791)"><title>Ceramide Serum</title><defs> <linearGradient id="gb" x1="0" x2="1"> <stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/> <stop offset=".34" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#000" stop-opacity=".02"/> <stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient> <linearGradient id="hc" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient> </defs> <ellipse cx="100" cy="342" rx="58" ry="7" fill="#3B2A24" opacity=".12"/><rect x="86" y="18" width="28" height="74" rx="14" fill="#3B2A24"/><rect x="86" y="18" width="28" height="74" rx="14" fill="url(#hc)"/> <rect x="76" y="84" width="48" height="40" rx="4" fill="#FBF8F4"/><rect x="76" y="84" width="48" height="40" rx="4" fill="url(#hc)" opacity=".5"/> <path d="M84 124h32v16c0 6 34 12 34 34v156a10 10 0 0 1-10 10H60a10 10 0 0 1-10-10V174c0-22 34-28 34-34v-16Z" fill="#B7C6CF"/> <path d="M84 124h32v16c0 6 34 12 34 34v156a10 10 0 0 1-10 10H60a10 10 0 0 1-10-10V174c0-22 34-28 34-34v-16Z" fill="url(#gb)"/> <rect x="97" y="124" width="6" height="180" rx="3" fill="#fff" opacity=".35"/> <rect x="58" y="196" width="84" height="112" rx="3" fill="#FBF8F4"/> <text x="68" y="213" class="lbl-brand" fill="#3B2A24">DEW THEORY</text> <text x="68" y="236" class="lbl-name" fill="#3B2A24">Ceramide</text> <text x="68" y="254" class="lbl-name" fill="#3B2A24">Serum</text> <text x="68" y="298" class="lbl-sub" fill="#3B2A24">30 ml / 1 fl oz</text></g><g transform="translate(179.7 75.4) scale(0.791)"><title>Barrier Cream</title><defs> <linearGradient id="gd" x1="0" x2="1"> <stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/> <stop offset=".34" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#000" stop-opacity=".02"/> <stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient> <linearGradient id="he" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient> </defs> <ellipse cx="100" cy="342" rx="78" ry="7" fill="#3B2A24" opacity=".12"/><rect x="34" y="176" width="132" height="46" rx="8" fill="#3B2A24"/><rect x="34" y="176" width="132" height="46" rx="8" fill="url(#he)"/> <path d="M34 214h132v8H34z" fill="#000" opacity=".2"/> <path d="M30 222h140v106a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12V222Z" fill="#D9C7AE"/> <path d="M30 222h140v106a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12V222Z" fill="url(#gd)"/> <rect x="48" y="238" width="104" height="88" rx="3" fill="#FBF8F4"/> <text x="58" y="255" class="lbl-brand" fill="#3B2A24">DEW THEORY</text> <text x="142" y="255" class="lbl-brand" text-anchor="end" fill="#3B2A24">03</text> <text x="58" y="278" class="lbl-name" fill="#3B2A24">Barrier</text> <text x="58" y="296" class="lbl-name" fill="#3B2A24">Cream</text> <text x="58" y="316" class="lbl-sub" fill="#3B2A24">50 ml / 1.7 fl oz</text></g><g transform="translate(284.6 75.4) scale(0.791)"><title>SPF 40 Fluid</title><defs> <linearGradient id="gf" x1="0" x2="1"> <stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/> <stop offset=".34" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#000" stop-opacity=".02"/> <stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient> <linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".3" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient> </defs> <ellipse cx="100" cy="342" rx="58" ry="7" fill="#3B2A24" opacity=".12"/><rect x="74" y="22" width="52" height="84" rx="10" fill="#FBF8F4"/><rect x="74" y="22" width="52" height="84" rx="10" fill="url(#hg)" opacity=".6"/> <path d="M74 90h52" stroke="#000" stroke-opacity=".12"/> <path d="M66 106h68c6 0 10 4 10 10v214a10 10 0 0 1-10 10H66a10 10 0 0 1-10-10V116c0-6 4-10 10-10Z" fill="#E8BE9C"/> <path d="M66 106h68c6 0 10 4 10 10v214a10 10 0 0 1-10 10H66a10 10 0 0 1-10-10V116c0-6 4-10 10-10Z" fill="url(#gf)"/> <rect x="62" y="170" width="76" height="128" rx="3" fill="#FBF8F4"/> <text x="72" y="187" class="lbl-brand" fill="#3B2A24">DEW THEORY</text> <text x="72" y="210" class="lbl-name" fill="#3B2A24">SPF 40</text> <text x="72" y="228" class="lbl-name" fill="#3B2A24">Fluid</text> <text x="72" y="288" class="lbl-sub" fill="#3B2A24">50 ml / 1.7 fl oz</text></g></svg>
+  {%- else -%}
+    {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'bottle' }}{%- endif -%}
+{%- endcase -%}

@@ -1,0 +1,31 @@
+<div class="announce" role="region" aria-label="{{ 'general.announcements' | t }}">
+  <div class="announce__track">
+    {%- for block in section.blocks -%}
+      <p class="announce__item{% if forloop.first %} is-on{% endif %}" {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank %}<a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>{% else %}{{ block.settings.text | escape }}{% endif -%}
+      </p>
+    {%- endfor -%}
+  </div>
+  {%- if section.blocks.size > 1 -%}
+    <button class="announce__pause" type="button" aria-pressed="false" aria-label="{{ 'general.pause_announcements' | t }}">{% render 'icon', icon: 'pause' %}</button>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "section-announce",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Free shipping over $60" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Announcement bar", "blocks": [{ "type": "message" }] }]
+}
+{% endschema %}

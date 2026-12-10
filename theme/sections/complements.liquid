@@ -1,0 +1,17 @@
+{%- comment -%}
+  Rendered through the Section Rendering API by dew-theme.js:
+  /recommendations/products?product_id=…&limit=3&intent=complementary&section_id=complements
+  (falls back to intent=related when the store has no complementary products set up in
+  the Search & Discovery app).
+{%- endcomment -%}
+{%- if recommendations.performed and recommendations.products_count > 0 -%}
+  <ul class="complete__list" role="list" data-recs-count="{{ recommendations.products_count }}">
+    {%- for product in recommendations.products limit: 3 -%}
+      {%- unless product.tags contains 'gift' -%}{% render 'addon-item', product: product %}{%- endunless -%}
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Complete it", "settings": [] }
+{% endschema %}

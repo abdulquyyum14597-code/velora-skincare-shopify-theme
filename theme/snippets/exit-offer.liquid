@@ -1,0 +1,37 @@
+{%- comment -%}
+  Exit-intent offer: desktop only, once per session, on product and cart pages (dew-theme.js).
+  Offers a smaller first purchase, or the first-order code for an email. The email goes
+  through Shopify's real customer form (tagged newsletter, first-order-offer); when the
+  page comes back with form.posted_successfully?, the script holds the code on the bag.
+{%- endcomment -%}
+{%- if settings.exit_enabled and settings.first_order_enabled and settings.first_order_code != blank -%}
+  <dialog id="exit-offer" class="modal offer" aria-labelledby="offer-title" data-lenis-prevent>
+    <button class="icon-btn icon-btn--sm offer__x" type="button" data-exit-close aria-label="{{ 'general.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+    <p class="eyebrow">{{ 'offers.before_you_go' | t }}</p>
+    <h2 id="offer-title" class="h3" tabindex="-1" autofocus>{{ settings.exit_heading | escape }}</h2>
+    {%- assign kit = settings.exit_product -%}
+    {%- if kit != blank and kit.available -%}
+      <div class="offer__kit">
+        <span class="offer__img">{%- if kit.featured_image -%}{{ kit.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', width: 84 }}{%- endif -%}</span>
+        <div><strong>{{ kit.title | escape }} · {{ kit.price | money_without_trailing_zeros }}</strong><p>{{ kit.metafields.dew.tagline.value | escape }}</p></div>
+        <button class="btn btn--ghost btn--sm" type="button" data-add-variant="{{ kit.selected_or_first_available_variant.id }}" data-label="{{ kit.title | escape }}">{{ 'offers.add_kit' | t }}</button>
+      </div>
+      <p class="offer__or"><span>{{ 'general.or' | t }}</span></p>
+    {%- endif -%}
+    {%- form 'customer', class: 'offer__form', id: 'exit-offer-form', data-exit-form: '', data-native: 'true' -%}
+      {%- if form.posted_successfully? -%}<span data-exit-success hidden></span>{%- endif -%}
+      <input type="hidden" name="contact[tags]" value="newsletter,first-order-offer">
+      <label for="exit-email">{{ 'offers.email_label' | t: percent: settings.first_order_percent }}</label>
+      <div class="offer__row">
+        <input id="exit-email" type="email" name="contact[email]" autocomplete="email" required aria-describedby="exit-help">
+        <button class="btn btn--primary" type="submit">{{ 'offers.email_button' | t: percent: settings.first_order_percent }}</button>
+      </div>
+      <p class="fine" id="exit-help" data-exit-help>{{ 'offers.email_help' | t: code: settings.first_order_code, minutes: settings.first_order_hold_minutes }}</p>
+    {%- endform -%}
+    <div class="offer__done" data-exit-done tabindex="-1" hidden>
+      <p class="h4">{{ 'offers.done_heading' | t: code: settings.first_order_code }}</p>
+      <p class="muted">{{ 'offers.done_text' | t: minutes: settings.first_order_hold_minutes }}</p>
+      <button class="btn btn--ghost" type="button" data-exit-close>{{ 'offers.keep_browsing' | t }}</button>
+    </div>
+  </dialog>
+{%- endif -%}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_milk }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- endif -%}
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+    {% render 'meta-tags' %}
+
+    {{ 'general-sans-500.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+    <style>
+      @font-face { font-family: 'Erode'; src: url('{{ 'erode-300i.woff2' | asset_url }}') format('woff2'); font-weight: 300; font-style: italic; font-display: swap; }
+      @font-face { font-family: 'General Sans'; src: url('{{ 'general-sans-400.woff2' | asset_url }}') format('woff2'); font-weight: 400; font-display: swap; }
+      @font-face { font-family: 'General Sans'; src: url('{{ 'general-sans-500.woff2' | asset_url }}') format('woff2'); font-weight: 500 600; font-display: swap; }
+      :root {
+        --paper: {{ settings.color_milk }};
+        --ink: {{ settings.color_cocoa }};
+        --clay: {{ settings.color_clay }};
+        --ox: {{ settings.color_accent }};
+      }
+    </style>
+    {{ 'dew.css' | asset_url | stylesheet_tag }}
+
+    <script>
+      window.DewTheme = {
+        template: {{ template.name | json }},
+        freeShipping: {{ settings.free_shipping_threshold | default: 60 }},
+        giftHandle: {% if settings.gift_enabled and settings.gift_product != blank %}{{ settings.gift_product.handle | json }}{% else %}null{% endif %},
+        giftAt: {{ settings.gift_threshold | default: 0 }},
+        discountAt: {{ settings.tier_discount_threshold | default: 0 }},
+        discountPct: {{ settings.tier_discount_percent | default: 0 }},
+        gapHandles: {{ settings.gap_products | map: 'handle' | json }},
+        trialHandle: {{ settings.downsell_product.handle | default: '' | json }},
+        firstOrder: { enabled: {{ settings.first_order_enabled | json }}, code: {{ settings.first_order_code | json }}, pct: {{ settings.first_order_percent | json }}, holdMinutes: {{ settings.first_order_hold_minutes | json }} },
+        exit: { enabled: {{ settings.exit_enabled | json }} },
+        cutoff: { hour: {{ settings.cutoff_hour | json }}, tz: {{ settings.cutoff_timezone | json }}, transitDays: {{ settings.transit_days | json }}, holidays: {{ settings.cutoff_holidays | json }} },
+        lowStock: {{ settings.low_stock_threshold | default: 30 }},
+        routes: {
+          root: {{ routes.root_url | append: '/' | replace: '//', '/' | json }},
+          all: {{ routes.all_products_collection_url | json }},
+          cart: {{ routes.cart_url | json }},
+          quiz: {{ settings.quiz_page.url | default: '/pages/skin-quiz' | json }}
+        }
+      };
+    </script>
+    <script src="{{ 'dew-theme.js' | asset_url }}" type="module"></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handle }}">
+    <a class="skip" href="#main">{{ 'accessibility.skip_to_content' | t }}</a>
+    {% sections 'header-group' %}
+
+    <main id="main" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+    {% render 'cart-drawer' %}
+    {% render 'added-sheet' %}
+    {% render 'exit-offer' %}
+    {% render 'offer-catalog' %}
+  </body>
+</html>

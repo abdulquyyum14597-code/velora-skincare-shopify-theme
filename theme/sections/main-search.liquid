@@ -1,0 +1,22 @@
+<section class="container page-hero">
+  <h1 class="h1">{{ 'search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="nl-form" style="max-width: 560px; margin-top: var(--s5)">
+    <label for="q">{{ 'search.label' | t }}</label>
+    <div class="nl-form__row"><input id="q" type="search" name="q" value="{{ search.terms | escape }}"><input type="hidden" name="type" value="product"><button class="btn btn--primary" type="submit">{{ 'search.submit' | t }}</button></div>
+  </form>
+</section>
+<div class="container">
+  {%- if search.performed -%}
+    <p class="muted" aria-live="polite" style="margin-bottom: var(--s5)">{{ 'search.results' | t: count: search.results_count, terms: search.terms }}</p>
+    <ul class="grid" role="list">
+      {%- for item in search.results -%}
+        {%- if item.object_type == 'product' -%}{% render 'product-card', product: item %}{%- endif -%}
+      {%- else -%}
+        <li class="empty"><p class="h4">{{ 'search.none' | t: terms: search.terms }}</p><p class="muted">{{ 'search.try' | t }}</p></li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

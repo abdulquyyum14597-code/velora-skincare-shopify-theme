@@ -1,0 +1,39 @@
+{
+  "current": {
+    "color_clay": "#ECE8E1",
+    "color_milk": "#F6F4F0",
+    "color_cocoa": "#1D1B19",
+    "color_accent": "#1D1B19",
+    "free_shipping_threshold": 60,
+    "gift_enabled": true,
+    "gift_product": "overnight-mask-mini",
+    "gift_threshold": 90,
+    "tier_discount_threshold": 150,
+    "tier_discount_percent": 15,
+    "gap_products": [
+      "ceramide-serum-travel",
+      "seven-day-kit",
+      "oat-milk-cleanser",
+      "spf-40-fluid",
+      "overnight-mask"
+    ],
+    "first_order_enabled": true,
+    "first_order_code": "DEW10",
+    "first_order_percent": 10,
+    "first_order_hold_minutes": 15,
+    "exit_enabled": true,
+    "exit_product": "seven-day-kit",
+    "downsell_product": "seven-day-kit",
+    "low_stock_threshold": 30,
+    "quiz_page": "skin-quiz"
+  },
+  "presets": {
+    "Dew Theory": {
+      "color_clay": "#ECE8E1",
+      "color_milk": "#F6F4F0",
+      "color_cocoa": "#1D1B19",
+      "color_accent": "#1D1B19",
+      "free_shipping_threshold": 60
+    }
+  }
+}

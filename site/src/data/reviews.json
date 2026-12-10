@@ -1,0 +1,123 @@
+{
+  "distribution": {
+    "5": 3051,
+    "4": 548,
+    "3": 196,
+    "2": 70,
+    "1": 47
+  },
+  "reviews": [
+    {
+      "name": "Priya N.",
+      "age": "30–39",
+      "type": "Sensitive",
+      "concern": "Redness",
+      "product": "Ceramide Serum",
+      "rating": 5,
+      "date": "Nov 22, 2026",
+      "title": "First thing in two years that didn’t sting",
+      "body": "I have rosacea-adjacent cheeks and most serums light them up. This went on like water. By week three the flaking around my nose was gone and the redness after a hot shower faded in minutes instead of an hour.",
+      "photo": "serum",
+      "helpful": 214
+    },
+    {
+      "name": "Marcus O.",
+      "age": "40–49",
+      "type": "Dry",
+      "concern": "Tightness",
+      "product": "The Routine",
+      "rating": 5,
+      "date": "Nov 18, 2026",
+      "title": "My face doesn’t feel two sizes too small anymore",
+      "body": "Ohio winters wreck me. I bought the Routine on my wife’s recommendation and I’m annoyed at how well it works. Cleanser doesn’t strip, cream isn’t greasy. Four steps is about my limit and this is three.",
+      "photo": "routine",
+      "helpful": 166
+    },
+    {
+      "name": "Dana K.",
+      "age": "20–29",
+      "type": "Oily",
+      "concern": "Breakouts",
+      "product": "SPF 40 Fluid",
+      "rating": 3,
+      "date": "Nov 15, 2026",
+      "title": "Good sunscreen, slight cast on me",
+      "body": "No breakouts, which is a first for a mineral SPF. But on my medium-deep skin there’s a faint grey tint for about ten minutes before it settles. I wish there were a deeper tint option.",
+      "photo": null,
+      "helpful": 98,
+      "reply": {
+        "by": "Mira, formulation lead at Dew Theory",
+        "text": "Thank you, Dana, this is fair and useful. The apricot tint is tuned for light to medium skin. A deeper tint is in stability testing now and should ship in March; we’ll email you a bottle when it does. If the cast bothers you before then, the empty-bottle guarantee covers it."
+      }
+    },
+    {
+      "name": "Hannah L.",
+      "age": "30–39",
+      "type": "Combination",
+      "concern": "Dullness",
+      "product": "Overnight Mask",
+      "rating": 5,
+      "date": "Nov 11, 2026",
+      "title": "Use it after flights",
+      "body": "I fly every other week for work. Two nights of the mask and my skin stops looking like the inside of a plane. Thick, but it doesn’t end up on the pillow.",
+      "photo": "mask",
+      "helpful": 71
+    },
+    {
+      "name": "Jae-won P.",
+      "age": "20–29",
+      "type": "Sensitive",
+      "concern": "Redness",
+      "product": "Oat Milk Cleanser",
+      "rating": 4,
+      "date": "Nov 8, 2026",
+      "title": "Gentle, but needs a second pass for makeup",
+      "body": "Calmest cleanser I’ve used. Takes off sunscreen fine. With full makeup I go twice, which the bottle actually tells you. Wish it came in a bigger size.",
+      "photo": null,
+      "helpful": 42
+    },
+    {
+      "name": "Rosa M.",
+      "age": "50–59",
+      "type": "Dry",
+      "concern": "Tightness",
+      "product": "Barrier Cream",
+      "rating": 5,
+      "date": "Nov 2, 2026",
+      "title": "Replaced a $140 cream",
+      "body": "Rich without being heavy, and nothing in it makes my eyes water. I’m on the refill pouch now. My dermatologist asked what I’d changed.",
+      "photo": "cream",
+      "helpful": 133
+    },
+    {
+      "name": "Theo B.",
+      "age": "30–39",
+      "type": "Oily",
+      "concern": "Breakouts",
+      "product": "Ceramide Serum",
+      "rating": 2,
+      "date": "Oct 29, 2026",
+      "title": "Pilled under my moisturizer",
+      "body": "The serum itself is nice but it balled up under the cream I already owned. Ended up returning it.",
+      "photo": null,
+      "helpful": 37,
+      "reply": {
+        "by": "Sam, customer care at Dew Theory",
+        "text": "Sorry about that, Theo. The serum’s carbomer can pill under creams with a lot of silicone. Waiting 60 seconds before the next step usually fixes it, and Barrier Cream is built to layer over it. Your refund went out on Oct 30; thanks for telling us why."
+      }
+    },
+    {
+      "name": "Imani W.",
+      "age": "40–49",
+      "type": "Combination",
+      "concern": "Redness",
+      "product": "The Routine",
+      "rating": 5,
+      "date": "Oct 24, 2026",
+      "title": "Simple enough that I actually do it",
+      "body": "Morning: three things. Night: three things. My chin used to be red and bumpy all winter and this is the first year it isn’t.",
+      "photo": "routine",
+      "helpful": 88
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<section class="container page-hero" style="padding-bottom: var(--s9); max-width: 560px; margin-left: 0">
+  <h1 class="h1">{{ 'customer.login' | t }}</h1>
+  <p class="muted">{{ 'customer.guest_ok' | t }}</p>
+  {%- form 'customer_login', class: 'nl-form', style: 'margin-top: var(--s5)' -%}
+    {{ form.errors | default_errors }}
+    <label for="login-email">{{ 'newsletter.email' | t }} <span class="req">({{ 'general.required' | t }})</span></label>
+    <input id="login-email" type="email" name="customer[email]" autocomplete="email" required>
+    <label for="login-pw">{{ 'customer.password' | t }} <span class="req">({{ 'general.required' | t }})</span></label>
+    <input id="login-pw" type="password" name="customer[password]" autocomplete="current-password" required>
+    <button class="btn btn--primary" type="submit">{{ 'customer.login' | t }}</button>
+  {%- endform -%}
+  <p class="fine" style="margin-top: var(--s4)"><a href="{{ routes.account_register_url }}">{{ 'customer.register' | t }}</a></p>
+</section>

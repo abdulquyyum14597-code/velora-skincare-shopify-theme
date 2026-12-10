@@ -1,0 +1,20 @@
+{%- comment -%}
+  Product data for the cart offers in dew-theme.js: gap filler, removal downsells,
+  the post-add sheet, the gift thumbnail and recently viewed. Reads the dew.* metafields:
+  dew.downsell (handle), dew.post_add (comma-separated handles), dew.tagline.
+  The products picked in Theme settings are always included, even past the first 50.
+{%- endcomment -%}
+<script type="application/json" id="dew-catalog">
+  [
+    {%- for p in collections.all.products limit: 50 -%}
+      {%- render 'catalog-entry', p: p -%},
+    {%- endfor -%}
+    {%- for p in settings.gap_products -%}
+      {%- render 'catalog-entry', p: p -%},
+    {%- endfor -%}
+    {%- if settings.gift_product != blank -%}{%- render 'catalog-entry', p: settings.gift_product -%},{%- endif -%}
+    {%- if settings.exit_product != blank -%}{%- render 'catalog-entry', p: settings.exit_product -%},{%- endif -%}
+    {%- if settings.downsell_product != blank -%}{%- render 'catalog-entry', p: settings.downsell_product -%},{%- endif -%}
+    null
+  ]
+</script>

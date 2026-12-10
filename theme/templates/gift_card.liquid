@@ -1,0 +1,21 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ 'gift_card.title' | t }} &ndash; {{ shop.name }}</title>
+    {{ 'dew.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body>
+    <main class="container nf">
+      <div class="nf__copy">
+        <p class="eyebrow">{{ shop.name }}</p>
+        <h1 class="h1">{{ gift_card.initial_value | money_without_trailing_zeros }}</h1>
+        <p>{{ 'gift_card.code' | t }}: <strong>{{ gift_card.code | format_code }}</strong></p>
+        <p class="muted">{{ 'gift_card.balance' | t: balance: gift_card.balance | money }}</p>
+        <a class="btn btn--primary" href="{{ shop.url }}">{{ 'gift_card.shop' | t }}</a>
+      </div>
+    </main>
+  </body>
+</html>

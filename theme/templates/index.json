@@ -1,0 +1,444 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-photo",
+      "settings": {
+        "eyebrow": "Barrier-repair skincare · fragrance-free",
+        "heading": "Skincare for skin that’s",
+        "heading_italic": "had enough.",
+        "text": "Three steps, morning and night. Ceramides in the ratio your skin makes them, nothing that stings, and a barrier that holds water again in 28 days.",
+        "primary_label": "Shop the Routine",
+        "primary_product": "the-routine",
+        "secondary_label": "Take the 2-minute skin quiz",
+        "secondary_link": "/pages/skin-quiz",
+        "pick_product": "ceramide-serum",
+        "pick_label": "On her: step 02",
+        "rating": "4.8",
+        "review_count": "3,912",
+        "stat_1": "−31%",
+        "stat_1_text": "water loss in 28 days*",
+        "stat_2": "60 days",
+        "stat_2_text": "to use it all, or a refund"
+      },
+      "blocks": {
+        "concern-1": {
+          "type": "concern",
+          "settings": {
+            "label": "Dullness",
+            "link": "/collections/all/concern-dullness",
+            "x": 35,
+            "y": 27,
+            "side": "l"
+          }
+        },
+        "concern-2": {
+          "type": "concern",
+          "settings": {
+            "label": "Tightness",
+            "link": "/collections/all/concern-tightness",
+            "x": 58,
+            "y": 25,
+            "side": "r"
+          }
+        },
+        "concern-3": {
+          "type": "concern",
+          "settings": {
+            "label": "Redness",
+            "link": "/collections/all/concern-redness",
+            "x": 68,
+            "y": 51,
+            "side": "r"
+          }
+        },
+        "concern-4": {
+          "type": "concern",
+          "settings": {
+            "label": "Breakouts",
+            "link": "/collections/all/concern-breakouts",
+            "x": 41,
+            "y": 67,
+            "side": "l"
+          }
+        }
+      },
+      "block_order": [
+        "concern-1",
+        "concern-2",
+        "concern-3",
+        "concern-4"
+      ]
+    },
+    "best": {
+      "type": "product-row",
+      "settings": {
+        "eyebrow": "Start here",
+        "heading": "The five formulas.",
+        "products": [
+          "ceramide-serum",
+          "oat-milk-cleanser",
+          "barrier-cream",
+          "spf-40-fluid",
+          "overnight-mask"
+        ],
+        "link_label": "Shop all, including sets",
+        "link": "/collections/all"
+      }
+    },
+    "promo": {
+      "type": "promo-band",
+      "settings": {
+        "eyebrow": "Giving it?",
+        "heading": "Order by Dec 17 for standard delivery before Christmas Eve.",
+        "text": "The Routine ships boxed, with a free gift note. Add yours in the bag.",
+        "product": "the-routine",
+        "button_label": "Give the Routine",
+        "end_date": "2026-12-17"
+      }
+    },
+    "routine": {
+      "type": "routine-builder",
+      "settings": {
+        "eyebrow": "The Routine",
+        "heading": "Three steps. That’s the whole theory.",
+        "bundle_product": "the-routine",
+        "bundle_fine": "All four full sizes, about ten weeks of AM and PM. Ships free, with a free Overnight Mask Mini.",
+        "button_label": "Add the Routine",
+        "image_alt": "Cleanser, serum and barrier cream on a stone bathroom ledge by a window"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "product": "oat-milk-cleanser",
+            "texture_fallback": "tex-oat-milk-cleanser",
+            "text": "A pH 5.5 gel-cream that lifts sunscreen in one pass and skips the squeaky, tight finish."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "product": "ceramide-serum",
+            "texture_fallback": "tex-ceramide-serum",
+            "text": "Ceramides NP, AP and EOP at 3:1:1 with cholesterol, plus 4% niacinamide for the red patches."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "product": "barrier-cream",
+            "product_2": "spf-40-fluid",
+            "product_2_short": "SPF 40",
+            "texture_fallback": "tex-barrier-cream",
+            "text": "8% squalane seals the serum in at night. In the morning, 18% zinc oxide that dries down sheer."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ]
+    },
+    "ingredients": {
+      "type": "ingredient-list",
+      "settings": {
+        "product": "ceramide-serum",
+        "eyebrow": "What’s in it",
+        "heading": "Bricks <em>and mortar.</em>",
+        "text": "Your skin cells are the bricks. Ceramides, cholesterol and fatty acids are the mortar, and reactive skin runs low on all three. Five ingredients put them back, each at a dose you can read off the label. No “clean”, no “toxin-free”.",
+        "button_label": "Shop the Ceramide Serum"
+      },
+      "blocks": {
+        "ingredient-1": {
+          "type": "ingredient",
+          "settings": {
+            "big": "3:1:1",
+            "name": "Ceramides NP, AP, EOP",
+            "percent": "3% · with cholesterol and fatty acids",
+            "claim": "Refill the mortar between skin cells, in the 3:1:1 ratio skin uses, so water stays in and irritants stay out.",
+            "found_in": "Ceramide Serum, Barrier Cream"
+          }
+        },
+        "ingredient-2": {
+          "type": "ingredient",
+          "settings": {
+            "big": "4%",
+            "name": "Niacinamide",
+            "percent": "Kept low on purpose",
+            "claim": "Calms visible redness and helps skin make more of its own ceramides. Kept at 4% because 10% stings reactive skin.",
+            "found_in": "Ceramide Serum"
+          }
+        },
+        "ingredient-3": {
+          "type": "ingredient",
+          "settings": {
+            "big": "5%",
+            "name": "Panthenol",
+            "percent": "Pro-vitamin B5",
+            "claim": "Pulls water into the skin and holds it there. The reason the cream feels cool, not greasy, going on.",
+            "found_in": "Barrier Cream, Oat Milk Cleanser"
+          }
+        },
+        "ingredient-4": {
+          "type": "ingredient",
+          "settings": {
+            "big": "8%",
+            "name": "Squalane",
+            "percent": "Plant-derived",
+            "claim": "Matches an oil your skin already makes, so it sinks in instead of sitting on top. Doesn’t clog pores.",
+            "found_in": "Barrier Cream, SPF 40 Fluid, Overnight Mask"
+          }
+        },
+        "ingredient-5": {
+          "type": "ingredient",
+          "settings": {
+            "big": "18%",
+            "name": "Zinc oxide",
+            "percent": "Mineral UV filter",
+            "claim": "Sits on the surface and scatters UVA and UVB. The gentlest sunscreen filter for skin that reacts to everything.",
+            "found_in": "SPF 40 Fluid"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient-1",
+        "ingredient-2",
+        "ingredient-3",
+        "ingredient-4",
+        "ingredient-5"
+      ]
+    },
+    "results": {
+      "type": "results",
+      "settings": {
+        "eyebrow": "Day 0 to day 28",
+        "heading": "Less red. Less flaking. <em>Measured, not promised.</em>",
+        "disclaimer": "*Independent 28-day in-use study of 42 adults with sensitive or combination skin using the Routine AM and PM (Ann Arbor, MI, 2026). Water loss measured by Tewameter; redness graded under cross-polarised light. Individual results vary.",
+        "quote": "“Every formula goes on my own cheeks first, then on fifty people who react to everything. If it stings anyone, it goes back to the bench.”",
+        "name": "Mira Halvorsen",
+        "role": "formulation lead, Columbus, Ohio"
+      },
+      "blocks": {
+        "stat-1": {
+          "type": "stat",
+          "settings": {
+            "value": "−31%",
+            "label": "Water lost through the skin"
+          }
+        },
+        "stat-2": {
+          "type": "stat",
+          "settings": {
+            "value": "88%",
+            "label": "Saw less visible redness"
+          }
+        },
+        "stat-3": {
+          "type": "stat",
+          "settings": {
+            "value": "+46%",
+            "label": "Hydration, 8 hours after one use"
+          }
+        }
+      },
+      "block_order": [
+        "stat-1",
+        "stat-2",
+        "stat-3"
+      ]
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "eyebrow": "Reviews",
+        "rating": "4.8",
+        "count": "3,912",
+        "repurchase": 94,
+        "fine": "Every review is from a verified order. We publish all of them, including the ones that sting, and we answer the critical ones.",
+        "d5": 3394,
+        "d4": 352,
+        "d3": 98,
+        "d2": 39,
+        "d1": 29
+      },
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "name": "Priya N.",
+            "age": "30–39",
+            "skin_type": "Sensitive",
+            "concern": "Redness",
+            "product_name": "Ceramide Serum",
+            "rating": 5,
+            "date": "Nov 22, 2026",
+            "title": "First thing in two years that didn’t sting",
+            "body": "I have rosacea-adjacent cheeks and most serums light them up. This went on like water. By week three the flaking around my nose was gone and the redness after a hot shower faded in minutes instead of an hour.",
+            "has_photo": false,
+            "helpful": 214,
+            "reply_by": "",
+            "reply": ""
+          }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "name": "Marcus O.",
+            "age": "40–49",
+            "skin_type": "Dry",
+            "concern": "Tightness",
+            "product_name": "The Routine",
+            "rating": 5,
+            "date": "Nov 18, 2026",
+            "title": "My face doesn’t feel two sizes too small anymore",
+            "body": "Ohio winters wreck me. I bought the Routine on my wife’s recommendation and I’m annoyed at how well it works. Cleanser doesn’t strip, cream isn’t greasy. Four steps is about my limit and this is three.",
+            "has_photo": false,
+            "helpful": 166,
+            "reply_by": "",
+            "reply": ""
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "name": "Dana K.",
+            "age": "20–29",
+            "skin_type": "Oily",
+            "concern": "Breakouts",
+            "product_name": "SPF 40 Fluid",
+            "rating": 3,
+            "date": "Nov 15, 2026",
+            "title": "Good sunscreen, slight cast on me",
+            "body": "No breakouts, which is a first for a mineral SPF. But on my medium-deep skin there’s a faint grey tint for about ten minutes before it settles. I wish there were a deeper tint option.",
+            "has_photo": false,
+            "helpful": 98,
+            "reply_by": "Mira, formulation lead at Dew Theory",
+            "reply": "Thank you, Dana, this is fair and useful. The apricot tint is tuned for light to medium skin. A deeper tint is in stability testing now and should ship in March; we’ll email you a bottle when it does. If the cast bothers you before then, the empty-bottle guarantee covers it."
+          }
+        },
+        "review-4": {
+          "type": "review",
+          "settings": {
+            "name": "Hannah L.",
+            "age": "30–39",
+            "skin_type": "Combination",
+            "concern": "Dullness",
+            "product_name": "Overnight Mask",
+            "rating": 5,
+            "date": "Nov 11, 2026",
+            "title": "Use it after flights",
+            "body": "I fly every other week for work. Two nights of the mask and my skin stops looking like the inside of a plane. Thick, but it doesn’t end up on the pillow.",
+            "has_photo": false,
+            "helpful": 71,
+            "reply_by": "",
+            "reply": ""
+          }
+        },
+        "review-5": {
+          "type": "review",
+          "settings": {
+            "name": "Jae-won P.",
+            "age": "20–29",
+            "skin_type": "Sensitive",
+            "concern": "Redness",
+            "product_name": "Oat Milk Cleanser",
+            "rating": 4,
+            "date": "Nov 8, 2026",
+            "title": "Gentle, but needs a second pass for makeup",
+            "body": "Calmest cleanser I’ve used. Takes off sunscreen fine. With full makeup I go twice, which the bottle actually tells you. Wish it came in a bigger size.",
+            "has_photo": false,
+            "helpful": 42,
+            "reply_by": "",
+            "reply": ""
+          }
+        },
+        "review-6": {
+          "type": "review",
+          "settings": {
+            "name": "Rosa M.",
+            "age": "50–59",
+            "skin_type": "Dry",
+            "concern": "Tightness",
+            "product_name": "Barrier Cream",
+            "rating": 5,
+            "date": "Nov 2, 2026",
+            "title": "Replaced a $140 cream",
+            "body": "Rich without being heavy, and nothing in it makes my eyes water. I’m on the refill pouch now. My dermatologist asked what I’d changed.",
+            "has_photo": false,
+            "helpful": 133,
+            "reply_by": "",
+            "reply": ""
+          }
+        },
+        "review-7": {
+          "type": "review",
+          "settings": {
+            "name": "Theo B.",
+            "age": "30–39",
+            "skin_type": "Oily",
+            "concern": "Breakouts",
+            "product_name": "Ceramide Serum",
+            "rating": 2,
+            "date": "Oct 29, 2026",
+            "title": "Pilled under my moisturizer",
+            "body": "The serum itself is nice but it balled up under the cream I already owned. Ended up returning it.",
+            "has_photo": false,
+            "helpful": 37,
+            "reply_by": "Sam, customer care at Dew Theory",
+            "reply": "Sorry about that, Theo. The serum’s carbomer can pill under creams with a lot of silicone. Waiting 60 seconds before the next step usually fixes it, and Barrier Cream is built to layer over it. Your refund went out on Oct 30; thanks for telling us why."
+          }
+        },
+        "review-8": {
+          "type": "review",
+          "settings": {
+            "name": "Imani W.",
+            "age": "40–49",
+            "skin_type": "Combination",
+            "concern": "Redness",
+            "product_name": "The Routine",
+            "rating": 5,
+            "date": "Oct 24, 2026",
+            "title": "Simple enough that I actually do it",
+            "body": "Morning: three things. Night: three things. My chin used to be red and bumpy all winter and this is the first year it isn’t.",
+            "has_photo": false,
+            "helpful": 88,
+            "reply_by": "",
+            "reply": ""
+          }
+        }
+      },
+      "block_order": [
+        "review-1",
+        "review-2",
+        "review-3",
+        "review-4",
+        "review-5",
+        "review-6",
+        "review-7",
+        "review-8"
+      ]
+    },
+    "quiz": {
+      "type": "quiz-cta",
+      "settings": {
+        "eyebrow": "Not sure where to start?",
+        "heading": "Six questions. Two minutes. One routine that fits.",
+        "text": "Answers move on by themselves. At the end you get your steps in the order you use them, and the set price if they add up to the Routine.",
+        "button_label": "Take the skin quiz",
+        "button_link": "/pages/skin-quiz",
+        "image_alt": "The five Dew Theory formulas in a row on off-white paper"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "best",
+    "promo",
+    "routine",
+    "ingredients",
+    "results",
+    "reviews",
+    "quiz"
+  ]
+}

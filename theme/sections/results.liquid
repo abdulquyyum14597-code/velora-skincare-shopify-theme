@@ -1,0 +1,39 @@
+{%- comment -%} Results on ink: the study numbers are the image; they count up once. {%- endcomment -%}
+<section id="results" class="results section band band--ink" aria-labelledby="res-{{ section.id }}">
+  <div class="container results__grid">
+    <div class="results__copy">
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 id="res-{{ section.id }}" class="h2">{{ section.settings.heading }}</h2>
+      <p class="fine">{{ section.settings.disclaimer | escape }}</p>
+      {%- if section.settings.quote != blank -%}
+        <blockquote class="results__quote"><p>{{ section.settings.quote | escape }}</p><cite><strong>{{ section.settings.name | escape }}</strong>, {{ section.settings.role | escape }}</cite></blockquote>
+      {%- endif -%}
+    </div>
+    <dl class="stats" data-count>
+      {%- for block in section.blocks -%}
+        {%- assign v = block.settings.value -%}
+        <div {{ block.shopify_attributes }}><dt>{{ block.settings.label | escape }}</dt><dd data-to="{{ v | remove: '%' | remove: '+' | replace: '−', '-' | strip }}" data-prefix="{% if v contains '+' %}+{% endif %}" data-suffix="{% if v contains '%' %}%{% endif %}">{{ v | escape }}</dd></div>
+      {%- endfor -%}
+    </dl>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Results",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Day 0 to day 28" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Less red. Less flaking. Measured, not promised." },
+    { "type": "textarea", "id": "disclaimer", "label": "Study details", "info": "Name the study, the sample and the method." },
+    { "type": "textarea", "id": "quote", "label": "Quote from the formulator" },
+    { "type": "text", "id": "name", "label": "Name", "default": "Mira Halvorsen" },
+    { "type": "text", "id": "role", "label": "Role", "default": "formulation lead, Columbus, Ohio" }
+  ],
+  "blocks": [{ "type": "stat", "name": "Result", "settings": [
+    { "type": "text", "id": "value", "label": "Number", "default": "88%" },
+    { "type": "text", "id": "label", "label": "What it measured", "default": "Saw less visible redness" }
+  ] }],
+  "presets": [{ "name": "Results", "blocks": [{ "type": "stat" }, { "type": "stat" }, { "type": "stat" }] }]
+}
+{% endschema %}

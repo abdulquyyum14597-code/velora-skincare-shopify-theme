@@ -1,0 +1,84 @@
+{%- comment -%}
+  The Routine: a shelf photo beside three numbered steps (texture photo, product, price),
+  ending in a live bundle add-to-cart (AJAX /cart/add.js).
+{%- endcomment -%}
+{%- liquid
+  assign bundle = section.settings.bundle_product
+  assign bv = bundle.selected_or_first_available_variant
+-%}
+<section id="routine" class="routine section band band--sand" aria-labelledby="routine-title-{{ section.id }}">
+  <div class="container routine__grid">
+    <figure class="routine__media" data-routine-media>
+      <span class="is-on" data-step-img="0">{% render 'photo', image: section.settings.image, fallback: 'shelf', sizes: '(min-width: 900px) 46vw, 100vw', alt: section.settings.image_alt %}</span>
+      {%- for block in section.blocks -%}
+        <span data-step-img="{{ forloop.index }}">{% render 'photo', image: block.settings.texture, fallback: block.settings.texture_fallback, sizes: '(min-width: 900px) 46vw, 100vw', alt: '' %}</span>
+      {%- endfor -%}
+    </figure>
+    <div class="routine__copy">
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h2 id="routine-title-{{ section.id }}" class="h2">{{ section.settings.heading }}</h2>
+      <ol class="steps" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign p1 = block.settings.product -%}
+          {%- assign p2 = block.settings.product_2 -%}
+          <li class="step" data-step="{{ forloop.index }}" {{ block.shopify_attributes }}>
+            <span class="step__n">0{{ forloop.index }}</span>
+            <div>
+              <h3 class="h4"><a href="{{ p1.url }}">{{ p1.title | escape }}</a>{% if p2 != blank %} <span class="amp">&amp;</span> <a href="{{ p2.url }}">{{ block.settings.product_2_short | default: p2.title | escape }}</a>{% endif %}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+            </div>
+            <span class="step__p">{{ p1.price | money_without_trailing_zeros }}{% if p2 != blank %} + {{ p2.price | money_without_trailing_zeros }}{% endif %}</span>
+          </li>
+        {%- endfor -%}
+      </ol>
+      {%- if bundle != blank -%}
+        {%- assign saved = bundle.compare_at_price | minus: bundle.price -%}
+        <div class="bundle-card" id="bundle">
+          <div class="bundle-card__info">
+            <p class="bundle-card__price"><span class="price">{{ bundle.price | money_without_trailing_zeros }}</span>
+              {%- if saved > 0 %} <s>{{ bundle.compare_at_price | money_without_trailing_zeros }}</s> <span class="save">{{ 'products.save' | t }} {{ saved | money_without_trailing_zeros }}</span>{%- endif -%}
+            </p>
+            <p class="bundle-card__fine">{{ section.settings.bundle_fine | escape }}</p>
+          </div>
+          <button class="btn btn--primary btn--lg" type="button" data-add-bundle data-variant="{{ bv.id }}" data-label="{{ bundle.title | escape }}" {% unless bv.available %}disabled{% endunless %}>
+            {%- if bv.available %}{{ section.settings.button_label | escape }}{% else %}{{ 'products.sold_out' | t }}{% endif -%}
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Routine",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Empty uses the shelf photo that ships with the theme." },
+    { "type": "text", "id": "image_alt", "label": "Image description", "default": "Cleanser, serum and barrier cream on a stone bathroom ledge by a window" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Routine" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Three steps. That’s the whole theory." },
+    { "type": "header", "content": "Bundle" },
+    { "type": "product", "id": "bundle_product", "label": "Bundle product", "info": "A single product priced as the bundle (e.g. The Routine, $124, compare at $146)." },
+    { "type": "text", "id": "bundle_fine", "label": "Bundle fine print" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add the Routine" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [
+      { "type": "product", "id": "product", "label": "Product" },
+      { "type": "product", "id": "product_2", "label": "Second product (optional)", "info": "For a step that differs AM and PM." },
+      { "type": "text", "id": "product_2_short", "label": "Short name for the second product" },
+      { "type": "image_picker", "id": "texture", "label": "Texture photo" },
+      { "type": "select", "id": "texture_fallback", "label": "Texture photo if none is picked", "default": "tex-ceramide-serum", "options": [
+        { "value": "tex-oat-milk-cleanser", "label": "Cleanser gel-cream" },
+        { "value": "tex-ceramide-serum", "label": "Serum drops" },
+        { "value": "tex-barrier-cream", "label": "Cream swirl" },
+        { "value": "tex-spf-40-fluid", "label": "SPF swipe" },
+        { "value": "tex-overnight-mask", "label": "Mask balm" }
+      ] },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [{ "name": "Routine", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

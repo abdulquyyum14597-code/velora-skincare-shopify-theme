@@ -1,0 +1,12 @@
+<section class="container page-hero" style="padding-bottom: var(--s9)">
+  <h1 class="h1">{{ 'customer.account' | t }}</h1>
+  <p class="muted">{{ customer.email }}</p>
+  <ul class="lines" role="list" style="margin-top: var(--s5)">
+    {%- for order in customer.orders -%}
+      <li class="line" style="grid-template-columns: 1fr auto"><a href="{{ order.customer_url }}">{{ order.name }} · {{ order.created_at | date: '%b %d, %Y' }}</a><span>{{ order.total_price | money }}</span></li>
+    {%- else -%}
+      <li class="fine">{{ 'customer.no_orders' | t }}</li>
+    {%- endfor -%}
+  </ul>
+  <a class="link" href="{{ routes.account_logout_url }}">{{ 'customer.logout' | t }}</a>
+</section>

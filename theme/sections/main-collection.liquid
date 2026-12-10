@@ -1,0 +1,54 @@
+{%- liquid
+  assign concerns = 'redness,tightness,breakouts,dullness' | split: ','
+  assign active = ''
+  for t in current_tags
+    if t contains 'concern'
+      assign active = t
+    endif
+  endfor
+-%}
+<section class="page-hero container">
+  <p class="eyebrow">{{ 'collections.count' | t: count: collection.products_count }}</p>
+  <h1 class="h1">{% if active != blank %}{{ 'collections.for_concern' | t: concern: active | remove: 'concern-' | remove: 'concern:' }}{% else %}{{ collection.title | escape }}{% endif %}</h1>
+  {%- if collection.description != blank -%}<div class="muted">{{ collection.description }}</div>{%- endif -%}
+</section>
+<div class="container">
+  <div class="toolbar">
+    <nav class="seg" aria-label="{{ 'collections.filter_concern' | t }}">
+      <a class="btn btn--ghost card__add" href="{{ collection.url }}"{% if active == blank %} aria-current="page" style="background:var(--cocoa);color:var(--milk)"{% endif %}>{{ 'collections.all_concerns' | t }}</a>
+      {%- for c in concerns -%}
+        {%- assign tag = 'concern:' | append: c | handleize -%}
+        {%- assign raw_tag = 'concern:' | append: c -%}
+        <a class="btn btn--ghost card__add" href="{{ collection.url }}/{{ tag }}"{% if active == tag or active == raw_tag %} aria-current="page" style="background:var(--cocoa);color:var(--milk)"{% endif %}>{{ c | capitalize }}</a>
+      {%- endfor -%}
+    </nav>
+    {%- if collection.sort_options.size > 0 -%}
+      <form class="field" method="get">
+        <label for="sort-by">{{ 'collections.sort' | t }}</label>
+        <select id="sort-by" name="sort_by" onchange="this.form.submit()">
+          {%- for o in collection.sort_options -%}<option value="{{ o.value }}"{% if o.value == collection.sort_by %} selected{% endif %}>{{ o.name }}</option>{%- endfor -%}
+        </select>
+        <noscript><button class="btn btn--ghost" type="submit">{{ 'collections.apply' | t }}</button></noscript>
+      </form>
+    {%- endif -%}
+  </div>
+  {%- paginate collection.products by section.settings.per_page -%}
+    <ul class="grid" role="list">
+      {%- for product in collection.products -%}
+        {% render 'product-card', product: product %}
+      {%- else -%}
+        <li class="empty"><p class="h4">{{ 'collections.empty' | t }}</p><a class="btn btn--primary" href="{{ collection.url }}">{{ 'collections.clear' | t }}</a></li>
+      {%- endfor -%}
+    </ul>
+    {%- if paginate.pages > 1 -%}<nav class="fine" aria-label="{{ 'general.pagination' | t }}">{{ paginate | default_pagination }}</nav>{%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 24, "step": 3, "default": 12 }
+  ]
+}
+{% endschema %}

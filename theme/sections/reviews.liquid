@@ -1,0 +1,105 @@
+{%- comment -%}
+  Reviews with skin-type / concern filters, photo reviews, the repurchase stat and
+  brand replies to critical reviews. Blocks are reviews; swap for a reviews app's
+  block if the store uses Judge.me / Okendo (both expose app blocks).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign total = s.d5 | plus: s.d4 | plus: s.d3 | plus: s.d2 | plus: s.d1
+  if total == 0
+    assign total = 1
+  endif
+-%}
+<section id="reviews" class="reviews section" aria-labelledby="rev-title-{{ section.id }}" data-reviews-root>
+  <div class="container reviews__grid">
+    <aside class="reviews__summary">
+      <p class="eyebrow">{{ s.eyebrow | escape }}</p>
+      <h2 id="rev-title-{{ section.id }}" class="h2"><span class="big">{{ s.rating }}</span> {{ 'general.from' | t }} {{ s.count }}</h2>
+      <div class="dist">
+        {%- for n in (1..5) reversed -%}
+          {%- assign key = 'd' | append: n -%}
+          {%- assign v = s[key] -%}
+          <div class="dist__row"><span>{{ n }} star</span><span class="dist__bar"><span style="width: {{ v | times: 100.0 | divided_by: total }}%"></span></span><span>{{ v }}</span></div>
+        {%- endfor -%}
+      </div>
+      <p class="repurchase"><strong>{{ s.repurchase }}%</strong> {{ 'reviews.would_buy_again' | t }}</p>
+      <p class="fine">{{ s.fine | escape }}</p>
+    </aside>
+    <div class="reviews__main">
+      <div class="filters" role="group" aria-label="{{ 'reviews.filter' | t }}">
+        <div class="filters__set"><span class="filters__label" id="ft-{{ section.id }}">{{ 'reviews.skin_type' | t }}</span>
+          <div class="seg" role="radiogroup" aria-labelledby="ft-{{ section.id }}" data-filter="type">
+            {%- assign types = 'All,Dry,Oily,Combination,Sensitive' | split: ',' -%}
+            {%- for t in types -%}<button type="button" role="radio" data-v="{{ t }}" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">{{ t }}</button>{%- endfor -%}
+          </div></div>
+        <div class="filters__set"><span class="filters__label" id="fc-{{ section.id }}">{{ 'reviews.concern' | t }}</span>
+          <div class="seg" role="radiogroup" aria-labelledby="fc-{{ section.id }}" data-filter="concern">
+            {%- assign cs = 'All,Redness,Tightness,Breakouts,Dullness' | split: ',' -%}
+            {%- for t in cs -%}<button type="button" role="radio" data-v="{{ t }}" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">{{ t }}</button>{%- endfor -%}
+          </div></div>
+        <label class="photo-only"><input type="checkbox" data-filter-photo> {{ 'reviews.with_photos' | t }}</label>
+      </div>
+      <p class="reviews__count muted" aria-live="polite" data-rev-count></p>
+      <ul class="review-list" role="list">
+        {%- for block in section.blocks -%}
+          {%- assign r = block.settings -%}
+          <li class="review" data-type="{{ r.skin_type }}" data-concern="{{ r.concern }}" data-photo="{% if r.photo != blank or r.has_photo %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}>
+            <div class="review__top">{% render 'stars', rating: r.rating %}<span class="review__who"><strong>{{ r.name | escape }}</strong> · {{ r.age }} · {{ 'reviews.verified' | t }} · {{ r.date }}</span></div>
+            <h3 class="review__title">{{ r.title | escape }}</h3>
+            <p>{{ r.body | escape }}</p>
+            {%- if r.photo != blank -%}
+              <div class="review__photos">{{ r.photo | image_url: width: 168 | image_tag: loading: 'lazy', width: 84, height: 84 }}</div>
+            {%- endif -%}
+            <div class="review__tags"><span class="chip">{{ r.skin_type }}</span><span class="chip">{{ r.concern }}</span><span class="chip chip--plain">{{ r.product_name | escape }}</span></div>
+            {%- if r.reply != blank -%}
+              <div class="reply"><strong>{{ 'reviews.reply_from' | t: name: r.reply_by }}</strong>{{ r.reply | escape }}</div>
+            {%- endif -%}
+            <p class="review__help">{{ 'reviews.helpful' | t: count: r.helpful }}</p>
+          </li>
+        {%- endfor -%}
+        <li class="empty" data-rev-empty hidden><p class="h4">{{ 'reviews.empty' | t }}</p></li>
+      </ul>
+      <button class="btn btn--ghost more-reviews" type="button" data-more-reviews hidden></button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
+    { "type": "text", "id": "rating", "label": "Average rating", "default": "4.8" },
+    { "type": "text", "id": "count", "label": "Total reviews", "default": "3,912" },
+    { "type": "number", "id": "repurchase", "label": "Would buy again (%)", "default": 94 },
+    { "type": "textarea", "id": "fine", "label": "Fine print" },
+    { "type": "header", "content": "Star distribution" },
+    { "type": "number", "id": "d5", "label": "5 star", "default": 3051 },
+    { "type": "number", "id": "d4", "label": "4 star", "default": 548 },
+    { "type": "number", "id": "d3", "label": "3 star", "default": 196 },
+    { "type": "number", "id": "d2", "label": "2 star", "default": 70 },
+    { "type": "number", "id": "d1", "label": "1 star", "default": 47 }
+  ],
+  "blocks": [
+    { "type": "review", "name": "Review", "settings": [
+      { "type": "text", "id": "name", "label": "Name", "default": "Priya N." },
+      { "type": "text", "id": "age", "label": "Age range", "default": "30–39" },
+      { "type": "select", "id": "skin_type", "label": "Skin type", "default": "Sensitive", "options": [
+        { "value": "Dry", "label": "Dry" }, { "value": "Oily", "label": "Oily" }, { "value": "Combination", "label": "Combination" }, { "value": "Sensitive", "label": "Sensitive" } ] },
+      { "type": "select", "id": "concern", "label": "Concern", "default": "Redness", "options": [
+        { "value": "Redness", "label": "Redness" }, { "value": "Tightness", "label": "Tightness" }, { "value": "Breakouts", "label": "Breakouts" }, { "value": "Dullness", "label": "Dullness" } ] },
+      { "type": "text", "id": "product_name", "label": "Product" },
+      { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+      { "type": "text", "id": "date", "label": "Date" },
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "body", "label": "Review" },
+      { "type": "image_picker", "id": "photo", "label": "Customer photo" },
+      { "type": "checkbox", "id": "has_photo", "label": "Counts as a photo review", "default": false },
+      { "type": "number", "id": "helpful", "label": "Helpful votes", "default": 0 },
+      { "type": "text", "id": "reply_by", "label": "Reply from" },
+      { "type": "textarea", "id": "reply", "label": "Brand reply" }
+    ] }
+  ],
+  "presets": [{ "name": "Reviews" }]
+}
+{% endschema %}

@@ -1,0 +1,9 @@
+<section class="container page-hero"><h1 class="h1">{{ 'collections.title' | t }}</h1></section>
+<div class="container"><ul class="concern-grid" role="list" style="padding-bottom: var(--s9)">
+  {%- for c in collections -%}
+    <li><a class="concern" href="{{ c.url }}"><div><h2 class="concern__title">{{ c.title | escape }}</h2><p class="concern__text">{{ 'collections.count' | t: count: c.products_count }}</p></div><span class="concern__foot"><span>{{ 'products.shop_now' | t }}</span>{% render 'icon', icon: 'arrow' %}</span></a></li>
+  {%- endfor -%}
+</ul></div>
+{% schema %}
+{ "name": "Collections list", "settings": [] }
+{% endschema %}

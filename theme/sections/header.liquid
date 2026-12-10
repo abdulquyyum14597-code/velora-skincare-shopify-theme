@@ -1,0 +1,38 @@
+<header class="site-header">
+  <div class="site-header__inner container">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">{{ 'general.menu' | t }}</span><span class="menu-btn__bars" aria-hidden="true"></span></button>
+    <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }}, {{ 'general.home' | t }}">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 300 | image_tag: height: 28, alt: shop.name }}
+      {%- else -%}
+        <svg class="dropmark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.6c-2.4 3.1-6.5 8.3-6.5 11.9a6.5 6.5 0 0 0 13 0c0-3.6-4.1-8.8-6.5-11.9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 14.5h13a6.5 6.5 0 0 1-13 0Z" fill="currentColor"/></svg><span class="wordmark">{{ shop.name | downcase }}</span>
+      {%- endif -%}
+    </a>
+    <nav id="site-nav" class="nav" aria-label="{{ 'general.main_nav' | t }}">
+      <ul role="list">
+        {%- for link in section.settings.menu.links -%}
+          <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <a class="icon-btn hide-sm" href="{{ routes.search_url }}" aria-label="{{ 'general.search' | t }}">{% render 'icon', icon: 'search' %}</a>
+      <a class="icon-btn hide-sm" href="{{ routes.account_url }}" aria-label="{{ 'general.account' | t }}">{% render 'icon', icon: 'user' %}</a>
+      <a class="icon-btn cart-btn" href="{{ routes.cart_url }}" data-open-cart data-cart-label aria-label="{{ 'cart.label' | t: count: cart.item_count }}" aria-haspopup="dialog">
+        {% render 'icon', icon: 'bag' %}
+        <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to set the store name as a lowercase wordmark." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

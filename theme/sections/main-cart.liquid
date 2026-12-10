@@ -1,0 +1,66 @@
+{%- comment -%}
+  Full cart page (fallback when the drawer isn't used, and for no-JS). Gift message (note +
+  attribute), delivery date, express checkout, payment icons. The same offers as the drawer
+  (tier bar, add-ons, downsells) run in the drawer, which opens from every page.
+{%- endcomment -%}
+<section class="container page-hero">
+  <h1 class="h1">{{ 'cart.title' | t }}</h1>
+</section>
+<div class="container" style="padding-bottom: var(--s9)">
+  {%- if cart.item_count > 0 -%}
+    {%- assign left = settings.free_shipping_threshold | times: 100 | minus: cart.total_price -%}
+    <p class="eta" style="margin-bottom: var(--s5)">{% render 'icon', icon: 'truck' %}<span>{% if left > 0 %}{{ 'cart.away' | t: amount: left | money_without_trailing_zeros }}{% else %}{{ 'cart.unlocked' | t }}{% endif %}</span></p>
+    <form action="{{ routes.cart_url }}" method="post" data-cart-form>
+      <ul class="lines" role="list">
+        {%- for item in cart.items -%}
+          <li class="line">
+            <a class="line__img" href="{{ item.url }}" tabindex="-1" aria-hidden="true">{%- if item.image -%}{{ item.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 76, height: 92 }}{%- else -%}{%- assign line_uid = item.key | handleize -%}{% render 'bottle', product: item.product, uid: line_uid %}{%- endif -%}</a>
+            <div class="line__info">
+              <a class="line__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+              <p class="line__meta">{% unless item.product.has_only_default_variant %}{{ item.variant.title }}{% endunless %}{% if item.selling_plan_allocation %} · {{ item.selling_plan_allocation.selling_plan.name }}{% endif %}</p>
+              <div class="stepper" role="group" aria-label="{{ 'products.quantity' | t }}">
+                <button type="button" class="stepper__btn" data-q="-1" aria-label="{{ 'products.decrease' | t }}">{% render 'icon', icon: 'minus' %}</button>
+                <input class="stepper__val" type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="{{ 'products.quantity' | t }}" style="width:32px;border:0;background:none;text-align:center">
+                <button type="button" class="stepper__btn" data-q="1" aria-label="{{ 'products.increase' | t }}">{% render 'icon', icon: 'plus' %}</button>
+              </div>
+            </div>
+            <div class="line__price"><span>{{ item.final_line_price | money }}</span><a class="link link--small" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a></div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="drawer__foot" style="max-width: 440px; margin-left: auto; border: 0">
+        <div class="gift">
+          <input type="hidden" name="attributes[gift]" value="no">
+          <input type="checkbox" id="cart-gift" name="attributes[gift]" value="yes"{% if cart.attributes.gift == 'yes' %} checked{% endif %}>
+          <label for="cart-gift">{{ 'cart.gift' | t }}</label>
+          <div class="gift__note">
+            <label for="cart-note">{{ 'cart.gift_note' | t }} <span class="opt">({{ 'general.optional' | t }})</span></label>
+            <textarea id="cart-note" name="note" rows="2">{{ cart.note }}</textarea>
+          </div>
+        </div>
+        <div class="drawer__row"><span>{{ 'cart.subtotal' | t }}</span><strong class="drawer__subtotal">{{ cart.total_price | money }}</strong></div>
+        <noscript><button class="btn btn--ghost btn--block" type="submit" name="update">{{ 'cart.update' | t }}</button></noscript>
+        <div class="eta" data-eta>{% render 'icon', icon: 'truck' %}<span data-eta-text>{{ 'products.eta_fallback' | t }}</span></div>
+        <button class="btn btn--primary btn--block" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+        {%- if settings.show_express_checkout and additional_checkout_buttons -%}
+          <div class="express-native" aria-label="{{ 'cart.express' | t }}">{{ content_for_additional_checkout_buttons }}</div>
+        {%- endif -%}
+        {%- if settings.show_payment_icons -%}
+          <ul class="pay" role="list" aria-label="{{ 'cart.payment_icons' | t }}">
+            {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <p class="drawer__fine">{{ 'cart.guest_note' | t }}</p>
+      </div>
+    </form>
+  {%- else -%}
+    <div class="drawer__empty">
+      <p class="h4">{{ 'cart.empty' | t }}</p>
+      <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.shop' | t }}</a>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

@@ -1,0 +1,89 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Dew Theory",
+    "theme_version": "1.1.0",
+    "theme_author": "Abdul Qayyum",
+    "theme_documentation_url": "https://abdulquyyum14597-code.github.io/velora-skincare-shopify-theme/",
+    "theme_support_url": "https://abdulquyyum14597-code.github.io/velora-skincare-shopify-theme/"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_clay", "label": "Fill (surfaces)", "default": "#ECE8E1" },
+      { "type": "color", "id": "color_milk", "label": "Paper (background)", "default": "#F6F4F0" },
+      { "type": "color", "id": "color_cocoa", "label": "Ink (text)", "default": "#1D1B19" },
+      { "type": "color", "id": "color_accent", "label": "Accent (actions only)", "default": "#1D1B19", "info": "Keep at 4.5:1 contrast against Milk for button text." }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold (store currency)", "default": 60, "info": "First milestone on the cart progress bar. Match your shipping rate settings." },
+      { "type": "page", "id": "quiz_page", "label": "Skin quiz page" },
+      { "type": "checkbox", "id": "show_payment_icons", "label": "Show accepted payment icons", "default": true },
+      { "type": "checkbox", "id": "show_express_checkout", "label": "Show express checkout buttons in the cart", "default": true, "info": "Shop Pay, Apple Pay and others, as enabled in Settings → Payments." }
+    ]
+  },
+  {
+    "name": "Cart rewards",
+    "settings": [
+      { "type": "paragraph", "content": "One progress bar with up to three milestones: free shipping (set under Cart), a free gift, then a percentage off. The theme shows progress and adds the gift; the money side comes from your Shopify discounts. See PUSH_TO_SHOPIFY.md." },
+      { "type": "header", "content": "Gift with purchase" },
+      { "type": "checkbox", "id": "gift_enabled", "label": "Add a free gift at a threshold", "default": true },
+      { "type": "product", "id": "gift_product", "label": "Gift product", "info": "Create an automatic 'Amount off products' discount that makes this product free above the threshold." },
+      { "type": "number", "id": "gift_threshold", "label": "Gift threshold (store currency)", "default": 90 },
+      { "type": "header", "content": "Percentage off" },
+      { "type": "number", "id": "tier_discount_threshold", "label": "Percentage-off threshold (store currency)", "default": 150, "info": "Leave empty to hide this milestone." },
+      { "type": "range", "id": "tier_discount_percent", "label": "Percentage off shown", "min": 5, "max": 30, "step": 1, "unit": "%", "default": 15, "info": "Match an automatic 'Amount off order' discount with the same minimum." },
+      { "type": "header", "content": "Gap filler" },
+      { "type": "product_list", "id": "gap_products", "label": "Add-ons offered to reach the next milestone", "limit": 6, "info": "The drawer suggests the one or two cheapest that close the gap and aren't in the bag." }
+    ]
+  },
+  {
+    "name": "Offers and downsells",
+    "settings": [
+      { "type": "header", "content": "First-order code, held in the bag" },
+      { "type": "checkbox", "id": "first_order_enabled", "label": "Offer a first-order code for an email", "default": true },
+      { "type": "text", "id": "first_order_code", "label": "Discount code", "default": "DEW10", "info": "Create it under Discounts: percentage off, one use per customer." },
+      { "type": "range", "id": "first_order_percent", "label": "Percentage shown", "min": 5, "max": 30, "step": 1, "unit": "%", "default": 10 },
+      { "type": "range", "id": "first_order_hold_minutes", "label": "Hold the code on the bag for", "min": 5, "max": 60, "step": 5, "unit": "min", "default": 15, "info": "A real expiry stored in the shopper's browser. It never restarts; when it ends the code comes off the bag." },
+      { "type": "header", "content": "Exit intent (desktop only, once per session)" },
+      { "type": "checkbox", "id": "exit_enabled", "label": "Show the offer when the pointer leaves the window on product and cart pages", "default": true },
+      { "type": "product", "id": "exit_product", "label": "Smaller first purchase to offer", "info": "A trial or sample kit." },
+      { "type": "text", "id": "exit_heading", "label": "Heading", "default": "Not ready for full sizes?" },
+      { "type": "header", "content": "Downsells" },
+      { "type": "product", "id": "downsell_product", "label": "Fallback smaller option", "info": "Offered when a product over $30 is removed from the bag and it has no dew.downsell metafield. Also the 'Start smaller' link on product pages." }
+    ]
+  },
+  {
+    "name": "Shipping cutoff",
+    "settings": [
+      { "type": "range", "id": "cutoff_hour", "label": "Same-day dispatch cutoff (24-hour clock)", "min": 8, "max": 22, "step": 1, "default": 14 },
+      { "type": "select", "id": "cutoff_timezone", "label": "Warehouse time zone", "default": "America/New_York", "options": [
+        { "value": "America/New_York", "label": "US Eastern" },
+        { "value": "America/Chicago", "label": "US Central" },
+        { "value": "America/Denver", "label": "US Mountain" },
+        { "value": "America/Los_Angeles", "label": "US Pacific" },
+        { "value": "Europe/London", "label": "UK" },
+        { "value": "Europe/Berlin", "label": "Central Europe" },
+        { "value": "Australia/Sydney", "label": "Sydney" }
+      ] },
+      { "type": "range", "id": "transit_days", "label": "Business days in transit", "min": 1, "max": 10, "step": 1, "default": 3 },
+      { "type": "textarea", "id": "cutoff_holidays", "label": "Warehouse closed (YYYY-MM-DD, comma separated)", "default": "2026-11-26, 2026-12-25, 2027-01-01, 2027-01-18, 2027-02-15, 2027-05-31, 2027-07-05, 2027-09-06, 2027-11-25, 2027-12-24" }
+    ]
+  },
+  {
+    "name": "Product page",
+    "settings": [
+      { "type": "range", "id": "low_stock_threshold", "label": "Show a low-stock line at or below", "min": 1, "max": 50, "step": 1, "default": 30, "info": "Uses the variant's real inventory quantity. Nothing is shown when inventory isn't tracked." },
+      { "type": "checkbox", "id": "recently_viewed", "label": "Show recently viewed products", "default": true }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  }
+]

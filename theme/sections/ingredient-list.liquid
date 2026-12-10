@@ -1,0 +1,53 @@
+{%- comment -%} Ingredient glossary: the number is the type moment; one sentence each. {%- endcomment -%}
+{%- assign p = section.settings.product -%}
+<section id="ingredients" class="ingredients section band band--mist" aria-labelledby="ing-{{ section.id }}">
+  <div class="container">
+    <div class="ing-head">
+      <figure class="ing-head__media reveal">
+        {%- if section.settings.image == blank and p.featured_media -%}
+          {{ p.featured_media | image_url: width: 1200 | image_tag: widths: '480, 800, 1200', sizes: '(min-width: 900px) 34vw, 100vw', loading: 'lazy', alt: p.featured_media.alt }}
+        {%- else -%}
+          {% render 'photo', image: section.settings.image, fallback: 'pack-ceramide-serum', sizes: '(min-width: 900px) 34vw, 100vw', alt: p.title %}
+        {%- endif -%}
+      </figure>
+      <div class="ing-head__copy">
+        <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        <h2 id="ing-{{ section.id }}" class="feature__h">{{ section.settings.heading }}</h2>
+        <p class="ing-head__lede">{{ section.settings.text | escape }}</p>
+        {%- if p != blank -%}<a class="btn btn--primary btn--lg" href="{{ p.url }}">{{ section.settings.button_label | escape }} · {{ p.price | money_without_trailing_zeros }}</a>{%- endif -%}
+      </div>
+    </div>
+    <ol class="ing-list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="ing reveal" {{ block.shopify_attributes }}>
+          <p class="ing__big" aria-hidden="true">{{ block.settings.big | escape }}</p>
+          <div><h3 class="ing__name">{{ block.settings.name | escape }}</h3><p class="ing__pct">{{ block.settings.percent | escape }}</p></div>
+          <p class="ing__claim">{{ block.settings.claim | escape }}</p>
+          <p class="ing__in">{{ 'products.found_in' | t }} {{ block.settings.found_in | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ingredient list",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Empty uses the product's first photo." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What’s in it" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Bricks <em>and mortar.</em>" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the Ceramide Serum" }
+  ],
+  "blocks": [{ "type": "ingredient", "name": "Ingredient", "settings": [
+    { "type": "text", "id": "big", "label": "Big number", "default": "4%" },
+    { "type": "text", "id": "name", "label": "Name", "default": "Niacinamide" },
+    { "type": "text", "id": "percent", "label": "Detail" },
+    { "type": "textarea", "id": "claim", "label": "What it does" },
+    { "type": "text", "id": "found_in", "label": "Found in" }
+  ] }],
+  "presets": [{ "name": "Ingredient list", "blocks": [{ "type": "ingredient" }, { "type": "ingredient" }, { "type": "ingredient" }] }]
+}
+{% endschema %}

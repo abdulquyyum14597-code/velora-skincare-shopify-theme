@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="logo logo--light" href="{{ routes.root_url }}"><svg class="dropmark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.6c-2.4 3.1-6.5 8.3-6.5 11.9a6.5 6.5 0 0 0 13 0c0-3.6-4.1-8.8-6.5-11.9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 14.5h13a6.5 6.5 0 0 1-13 0Z" fill="currentColor"/></svg><span class="wordmark">{{ shop.name | downcase }}</span></a>
+      <p>{{ section.settings.about | escape }}</p>
+    </div>
+    {%- for block in section.blocks -%}
+      <nav aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+        <p class="footer__h">{{ block.settings.heading | escape }}</p>
+        <ul role="list">
+          {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+        </ul>
+      </nav>
+    {%- endfor -%}
+  </div>
+  <div class="container footer__base">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.legal | escape }}</p>
+    <p>{{ section.settings.disclaimer | escape }}</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "textarea", "id": "about", "label": "About", "default": "Barrier-repair skincare, made in small batches in Columbus, Ohio. Fragrance-free since batch one." },
+    { "type": "text", "id": "legal", "label": "Legal line", "default": "All rights reserved." },
+    { "type": "text", "id": "disclaimer", "label": "Disclaimer", "default": "Cosmetic claims, not intended to diagnose or treat any condition. Product photos, people, reviews and study results shown are illustrative." }
+  ],
+  "blocks": [
+    { "type": "menu", "name": "Menu column", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+      { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+    ] }
+  ]
+}
+{% endschema %}
