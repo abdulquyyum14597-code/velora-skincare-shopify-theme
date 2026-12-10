@@ -1,7 +1,7 @@
 {
   "current": {
     "color_clay": "#ECE8E1",
-    "color_milk": "#F6F4F0",
+    "color_milk": "#F8F5EF",
     "color_cocoa": "#1D1B19",
     "color_accent": "#1D1B19",
     "free_shipping_threshold": 60,
@@ -30,7 +30,7 @@
   "presets": {
     "Dew Theory": {
       "color_clay": "#ECE8E1",
-      "color_milk": "#F6F4F0",
+      "color_milk": "#F8F5EF",
       "color_cocoa": "#1D1B19",
       "color_accent": "#1D1B19",
       "free_shipping_threshold": 60

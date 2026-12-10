@@ -11,7 +11,7 @@
     "name": "Colors",
     "settings": [
       { "type": "color", "id": "color_clay", "label": "Fill (surfaces)", "default": "#ECE8E1" },
-      { "type": "color", "id": "color_milk", "label": "Paper (background)", "default": "#F6F4F0" },
+      { "type": "color", "id": "color_milk", "label": "Paper (background)", "default": "#F8F5EF" },
       { "type": "color", "id": "color_cocoa", "label": "Ink (text)", "default": "#1D1B19" },
       { "type": "color", "id": "color_accent", "label": "Accent (actions only)", "default": "#1D1B19", "info": "Keep at 4.5:1 contrast against Milk for button text." }
     ]

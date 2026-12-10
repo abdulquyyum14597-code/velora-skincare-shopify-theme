@@ -9,7 +9,7 @@
 @font-face { font-family: 'General Sans Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 101%; ascent-override: 94%; descent-override: 24%; }
 
 :root {
-  --paper: #F6F4F0; --white: #FFFFFF; --ink: #1D1B19; --ink-2: #57524D; --dew: #DCE5EA; --dew-deep: #2E4A5B;
+  --paper: #F8F5EF; --white: #FFFFFF; --ink: #1D1B19; --ink-2: #57524D; --dew: #DCE5EA; --dew-deep: #2B5560;
   /* legacy names kept so every existing component re-skins: milk=paper, clay=fill, cocoa=ink, ox=action */
   --milk: var(--paper); --clay: #ECE8E1; --clay-2: #E3DED6; --cocoa: var(--ink); --ox: var(--ink); --ox-2: #000;
   --line: rgba(29, 27, 25, .12); --line-2: rgba(29, 27, 25, .26);
