@@ -20,7 +20,7 @@
   --accent: 'Erode', 'Erode Fallback', Georgia, serif;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
   --gutter: 24px; --pad: clamp(20px, 4vw, 56px); --max: 1440px;
-  --r: 6px; --r-lg: 4px;
+  --r: 10px; --r-lg: 8px;
   --ease: cubic-bezier(.2, .7, .2, 1); --spring: cubic-bezier(.34, 1.36, .64, 1);
   --header-h: 64px;
 }
