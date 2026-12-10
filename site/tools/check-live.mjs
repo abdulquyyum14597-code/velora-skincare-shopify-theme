@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-const BASE = 'https://abdulquyyum14597-code.github.io/velora-skincare-shopify-theme';
+const BASE = 'https://abdulquyyum14597-code.github.io/dew-theory';
 const b = await chromium.launch();
 const bad = []; const errs = [];
 for (const [w, h] of [[1440, 900], [390, 844]]) {
