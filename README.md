@@ -4,10 +4,6 @@ A hand-written Shopify Online Store 2.0 theme and storefront for a fragrance-fre
 
 ![The transparent face-scan hero with its concern labels, texture-on-hover product cards, and the routine cross-fading to each step's texture](docs/scroll.gif)
 
-**Case study (75 s)** · click the frame to play
-
-[![Dew Theory case study video, 75 seconds](docs/case-study-poster.jpg)](https://abdulquyyum14597-code.github.io/velora-skincare-shopify-theme/case-study.mp4)
-
 **Live site:** https://abdulquyyum14597-code.github.io/velora-skincare-shopify-theme/
 
 **Live Shopify store:** https://velora-sfh3jrd4.myshopify.com (password: baoldu)
