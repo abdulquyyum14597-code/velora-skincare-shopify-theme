@@ -1,6 +1,6 @@
 // Exit-intent offer, sheet keyboard behaviour and the code hold expiry on the static storefront.
 import { chromium } from 'playwright';
-const BASE = process.argv[2] || 'http://localhost:4317/dew-theory';
+const BASE = process.argv[2] || 'http://localhost:4317/velora-skincare-shopify-theme';
 const C = new URL('./cache/', import.meta.url).pathname;
 const b = await chromium.launch();
 const errs = [];

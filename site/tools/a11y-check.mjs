@@ -1,5 +1,5 @@
 import { chromium } from 'playwright';
-const BASE = process.argv[2] || 'https://abdulquyyum14597-code.github.io/dew-theory';
+const BASE = process.argv[2] || 'https://abdulquyyum14597-code.github.io/velora-skincare-shopify-theme';
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
 const p = await ctx.newPage();

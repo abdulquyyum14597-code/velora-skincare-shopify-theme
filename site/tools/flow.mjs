@@ -1,7 +1,7 @@
 // Exercises the money paths: bundle add-to-cart, stepper, gift option, product ATC, quiz.
 import { chromium } from 'playwright';
 const out = process.argv[2] || '/tmp';
-const BASE = process.argv[3] || 'http://localhost:4317/dew-theory';
+const BASE = process.argv[3] || 'http://localhost:4317/velora-skincare-shopify-theme';
 const b = await chromium.launch({ args: ['--use-angle=metal'] });
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
 const pg = await ctx.newPage();

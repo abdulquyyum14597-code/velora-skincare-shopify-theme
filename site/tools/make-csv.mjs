@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 const raw = JSON.parse(readFileSync(new URL('../src/data/products.json', import.meta.url)));
 // product photos: the same gallery order as the site, 1600 px JPEGs served from GitHub Pages for Shopify to download
-const IMG = 'https://abdulquyyum14597-code.github.io/dew-theory/photos/full';
+const IMG = 'https://abdulquyyum14597-code.github.io/velora-skincare-shopify-theme/photos/full';
 const PHOTOS = JSON.parse(readFileSync(new URL('../src/data/photos.json', import.meta.url)));
 const head = ['Handle', 'Title', 'Body (HTML)', 'Vendor', 'Product Category', 'Type', 'Tags', 'Published', 'Option1 Name', 'Option1 Value', 'Variant SKU', 'Variant Grams', 'Variant Inventory Tracker', 'Variant Inventory Qty', 'Variant Inventory Policy', 'Variant Fulfillment Service', 'Variant Price', 'Variant Compare At Price', 'Variant Requires Shipping', 'Variant Taxable', 'Variant Barcode', 'Image Src', 'Image Position', 'Image Alt Text', 'Gift Card', 'SEO Title', 'SEO Description', 'Variant Weight Unit', 'Cost per item', 'Status',
   'Shape (product.metafields.dew.shape)', 'Tint (product.metafields.dew.tint)', 'Step (product.metafields.dew.step)', 'Step name (product.metafields.dew.step_name)', 'Size (product.metafields.dew.size)', 'Tagline (product.metafields.dew.tagline)', 'Key ingredients (product.metafields.dew.key_ingredients)', 'How to use (product.metafields.dew.how_to_use)', 'Ingredients INCI (product.metafields.dew.inci)', 'Clinical results (product.metafields.dew.clinical)', 'Rating (product.metafields.dew.rating)', 'Review count (product.metafields.dew.review_count)',

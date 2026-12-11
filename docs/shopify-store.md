@@ -4,7 +4,7 @@ Status (2026-12-05): LIVE on the dev store. Theme 191832588516 is published; sto
 
 What's in this folder:
 - `theme.zip`: the Online Store 2.0 theme, v2 (photography-led redesign) with upsells and downsells (theme-check: 0 offenses). Home sections: Hero photo, Proof row, Product row, Routine, Feature product, Promo band, Textures, Results, Who makes it, Ingredient list, Shop by concern, Customer photos, Reviews, Quiz and promises. Every image slot takes a picked image and falls back to the shoot's photo bundled in `assets/photo-*.webp`.
-- `products.csv`: 10 products in 38 rows (variants and images) in Shopify's import format. Each product carries its photo gallery (packshot, texture, in hand, on skin) as 1600 px JPEGs from https://abdulquyyum14597-code.github.io/dew-theory/photos/full/, so Shopify downloads them during the import.
+- `products.csv`: 10 products in 38 rows (variants and images) in Shopify's import format. Each product carries its photo gallery (packshot, texture, in hand, on skin) as 1600 px JPEGs from https://abdulquyyum14597-code.github.io/velora-skincare-shopify-theme/photos/full/, so Shopify downloads them during the import.
   - **Core range:** Oat Milk Cleanser $28, Ceramide Serum ($46, $68, or 2 × 30 ml for $82, compare-at $92), Barrier Cream ($38, refill $64), SPF 40 Fluid $34, Overnight Mask $42.
   - **Sets:** The Routine $124 (compare-at $146) and The Repair Duo $74 (compare-at $84).
   - **Downsells:** Ceramide Serum Travel Size $16 and 7-Day Trial Kit $24.

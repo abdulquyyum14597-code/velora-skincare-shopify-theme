@@ -6,9 +6,9 @@ A hand-written Shopify Online Store 2.0 theme and storefront for a fragrance-fre
 
 **Case study (75 s)** · click the frame to play
 
-[![Dew Theory case study video, 75 seconds](docs/case-study-poster.jpg)](https://abdulquyyum14597-code.github.io/dew-theory/case-study.mp4)
+[![Dew Theory case study video, 75 seconds](docs/case-study-poster.jpg)](https://abdulquyyum14597-code.github.io/velora-skincare-shopify-theme/case-study.mp4)
 
-**Live site:** https://abdulquyyum14597-code.github.io/dew-theory/
+**Live site:** https://abdulquyyum14597-code.github.io/velora-skincare-shopify-theme/
 
 **Live Shopify store:** https://velora-sfh3jrd4.myshopify.com (password: baoldu)
 
@@ -81,7 +81,7 @@ It hides the sample reviews (the 4.8 / 3,912 score, the star split, "94% would b
 ```bash
 cd site
 npm ci
-npm run dev                    # http://localhost:5173/dew-theory/
+npm run dev                    # http://localhost:5173/velora-skincare-shopify-theme/
 npm run build                  # site/dist
 node tools/build-theme.mjs     # theme assets and theme.zip
 node tools/make-csv.mjs        # products.csv

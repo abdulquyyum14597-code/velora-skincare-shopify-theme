@@ -15,7 +15,7 @@ const partials = () => ({
 });
 
 export default defineConfig({
-  base: '/dew-theory/',
+  base: '/velora-skincare-shopify-theme/',
   plugins: [partials()],
   build: {
     target: 'es2020',
