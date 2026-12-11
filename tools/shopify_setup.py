@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Set up the dew-theory-demo dev store from products.csv via `shopify store execute`.
+"""Set up the Velora dev store from products.csv via `shopify store execute`.
 
 Idempotent-ish: metafield definitions that exist are skipped, products are upserted by handle (productSet).
 Run: python3 tools/shopify_setup.py [step ...]  steps: defs products publish pages menus discounts theme
@@ -7,8 +7,8 @@ Run: python3 tools/shopify_setup.py [step ...]  steps: defs products publish pag
 import csv, json, os, subprocess, sys, tempfile
 from collections import OrderedDict
 
-STORE = "dew-theory-demo.myshopify.com"
-THEME_ID = "gid://shopify/OnlineStoreTheme/191253610745"
+STORE = "velora-sfh3jrd4.myshopify.com"
+THEME_ID = "gid://shopify/OnlineStoreTheme/191832588516"
 CLI = os.environ.get("SHOPIFY_CLI", "shopify")  # path to the Shopify CLI
 ENV = dict(os.environ, CI="1")
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

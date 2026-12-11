@@ -10,7 +10,7 @@ A hand-written Shopify Online Store 2.0 theme and storefront for a fragrance-fre
 
 **Live site:** https://abdulquyyum14597-code.github.io/dew-theory/
 
-**Live Shopify store:** https://dew-theory-demo.myshopify.com (password: raycke) · test payments: card number 1, any future expiry, any CVC
+**Live Shopify store:** https://velora-sfh3jrd4.myshopify.com (password: baoldu)
 
 ## What's inside
 

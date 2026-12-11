@@ -1,6 +1,6 @@
 # Putting Dew Theory on a real Shopify store
 
-Status (2026-12-05): LIVE on the dev store. Theme 191253610745 is published; store renamed "Dew Theory". Done by tools/shopify_setup.py through `shopify store execute`: 18 dew.* metafield definitions, 10 products with photos, stock and metafields, published to Online Store; pages skin-quiz, shipping-returns, about; main-menu and footer menus; discounts (free Overnight Mask Mini at $90, 15% over $150, DEW10). Theme setting quiz_page set. Free shipping rate at $60 added. Test payment gateway activated (card 1 = approved). Storefront: https://dew-theory-demo.myshopify.com, password protected (dev store, can't be removed). Not done: Shopify Subscriptions app and Search & Discovery (app installs). Allow about 45 minutes. `theme.zip` and `products.csv` upload as they are.
+Status (2026-12-05): LIVE on the dev store. Theme 191832588516 is published; store named "Velora". Done by tools/shopify_setup.py through `shopify store execute`: 18 dew.* metafield definitions, 10 products with photos, stock and metafields, published to Online Store; pages skin-quiz, shipping-returns, about; main-menu and footer menus; discounts (free Overnight Mask Mini at $90, 15% over $150, DEW10). Theme setting quiz_page set. Free shipping rate at $60 added. Test payment gateway activated (card 1 = approved). Storefront: https://velora-sfh3jrd4.myshopify.com, password protected (dev store, can't be removed). Not done: Shopify Subscriptions app and Search & Discovery (app installs). Allow about 45 minutes. `theme.zip` and `products.csv` upload as they are.
 
 What's in this folder:
 - `theme.zip`: the Online Store 2.0 theme, v2 (photography-led redesign) with upsells and downsells (theme-check: 0 offenses). Home sections: Hero photo, Proof row, Product row, Routine, Feature product, Promo band, Textures, Results, Who makes it, Ingredient list, Shop by concern, Customer photos, Reviews, Quiz and promises. Every image slot takes a picked image and falls back to the shoot's photo bundled in `assets/photo-*.webp`.
@@ -12,7 +12,7 @@ What's in this folder:
 
 ## 1. Create a development store
 1. Partner dashboard → **Stores** → **Add store** → **Create development store**.
-2. Purpose: "Create a store to test and build". Name it, for example, `dew-theory-demo`. Pick the latest developer preview only if you need it.
+2. Purpose: "Create a store to test and build". Name it, for example, `velora-sfh3jrd4`. Pick the latest developer preview only if you need it.
 3. Open the store admin. Development stores are password-protected until a plan is chosen. Share the storefront password, or turn the password off under Online Store → Preferences once the store is on a plan.
 
 ## 2. Define the metafields, before importing the CSV
@@ -56,7 +56,7 @@ The home page template already references products by handle (`the-routine`, `ce
 Alternative, with the Shopify CLI (also logs in with the Partner account):
 ```sh
 unzip theme.zip -d dew-theme && cd dew-theme
-shopify theme dev --store dew-theory-demo.myshopify.com   # local preview with hot reload
+shopify theme dev --store velora-sfh3jrd4.myshopify.com   # local preview with hot reload
 shopify theme push --unpublished                           # upload as a new theme
 ```
 
