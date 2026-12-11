@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def gql(query, variables=None, mutate=False):
+    query = " ".join(query.split())  # one line: shopify.cmd on Windows drops everything after a newline
     args = [CLI, "store", "execute", "-s", STORE, "--no-input", "-j", "-q", query]
     tmp = None
     if variables is not None:
