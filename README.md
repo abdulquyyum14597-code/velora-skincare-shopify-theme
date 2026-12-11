@@ -93,3 +93,4 @@ On a store: `shopify theme dev --path theme --store <store>`. `tools/shopify_set
 
 All 26 photos, and the hero clip, were generated in Google Flow from one shared style prompt. General Sans and Erode are from Fontshare (ITF Free Font License). See [CREDITS.md](CREDITS.md).
 
+Designed and built by Abdul Qayyum.
